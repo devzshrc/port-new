@@ -55,6 +55,7 @@ export type EducationEntry = {
   period: string;
   logo: string;
   summary: string;
+  highlights?: string[];
 };
 
 export type ExperienceEntry = {
@@ -150,11 +151,11 @@ export const identity: SiteIdentity = {
 
 export const work: WorkItem[] = [
   {
-    title: "YC Jobs",
-    description: "A startup hiring platform for job discovery, resume matching, applications, and candidate sourcing.",
+    title: "Orbiter",
+    description: "Find startup jobs, reach out to founders, and track applications in one place. Over 650 people have registered.",
     href: "/work/yc-jobs",
     links: [
-      { label: "Live", href: "https://yc.devzshrc.in" },
+      { label: "Live", href: "https://orbiter.co.in" },
       { label: "GitHub", href: "https://github.com/devzshrc/yc" },
     ],
     caseStudy: {
@@ -164,7 +165,7 @@ export const work: WorkItem[] = [
       stack: ["React", "TypeScript", "Hono", "PostgreSQL", "Drizzle", "Better Auth", "Zod", "Bun", "OpenAI", "Groq", "Cloudflare Workers"],
       body: [
         { type: "heading", text: "Overview" },
-        { type: "paragraph", text: "YC Jobs brings startup job discovery and recruiting into one product. Job seekers can find roles, see resume matches, and track applications. Recruiters can publish jobs, review candidates, and source leads." },
+        { type: "paragraph", text: "Orbiter brings startup job discovery and recruiting into one product. Job seekers can find roles, see resume matches, and track applications. Recruiters can publish jobs, review candidates, and source leads." },
         { type: "heading", text: "Job search" },
         { type: "list", items: [
           "Browser-based resume matching scores roles from 0 to 100 using skills, experience, domain, remote, and visa signals, with reasons and cautions.",
@@ -181,12 +182,12 @@ export const work: WorkItem[] = [
         { type: "paragraph", text: "I designed and built the product, from job search and recruiting flows to the API, database, and background jobs." },
       ],
     },
-    order: 1,
+    order: 0,
     status: "published",
   },
   {
     title: "Docks",
-    description: "A GitHub review workspace with a unified inbox, AI guides, code Q&A, and team follow-ups.",
+    description: "A GitHub review workspace that brings pull requests into one inbox, with AI guides and code Q&A to help you review.",
     href: "/work/docks",
     links: [
       { label: "Live", href: "https://app.devzshrc.in" },
@@ -218,12 +219,12 @@ export const work: WorkItem[] = [
         { type: "paragraph", text: "I built the review experience and the backend services for GitHub integration, AI assistance, and team workflows." },
       ],
     },
-    order: 0,
+    order: 1,
     status: "published",
   },
   {
     title: "Schema",
-    description: "An AI form builder. Describe the form you need in plain words, and it writes the questions, checks, and skip rules for you.",
+    description: "Describe the form you need and Schema drafts the questions, validation, and skip rules. You can edit every part.",
     href: "/work/schema",
     links: [
       { label: "Live", href: "https://notyourtypeformx-web.vercel.app/" },
@@ -278,6 +279,12 @@ export const education: EducationEntry[] = [
     period: "2021 – 2025",
     logo: bbaUniversityIcon,
     summary: "Completed my B.Tech. in Computer Science in 2025 from BBA University, Lucknow.",
+    highlights: [
+      "Made friends who keep me happy and sane.",
+      "Developed a taste for software.",
+      "Made plenty of mistakes, then learned and adapted quickly.",
+      "Learned computer science from first principles because it’s beautiful.",
+    ],
   },
 ];
 
@@ -289,11 +296,12 @@ export const experience: ExperienceEntry[] = [
     icon: redstringIcon,
     location: "Remote",
     employmentType: "Full-time",
-    stack: ["TypeScript", "Node.js", "Express", "PostgreSQL"],
+    stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Vercel AI SDK", "AWS", "Coolify"],
     summary: "Backend and platform engineering.",
     highlights: [
-      "Design and build backend services and the APIs behind product features.",
-      "Work on platform systems that other teams build on.",
+      "Built internal CRM tools for sales tracking, team management, work logs, and product demo scheduling.",
+      "Built AI agents using the Vercel AI SDK.",
+      "Managed AWS deployments with a monthly budget, configured RDS and EC2, and set up Coolify for deployments and CI/CD.",
     ],
   },
 ];

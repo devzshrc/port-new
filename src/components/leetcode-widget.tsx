@@ -61,11 +61,11 @@ export function LeetCodeWidget() {
       {levels.map(level => level.value > 0 && <span key={level.key} data-level={level.key} style={{ flexGrow: level.value }} />)}
     </div>
 
-    {stats.recent && stats.recent.length > 0 && <ul className="lc-recent">
+    {stats.recent && stats.recent.length > 0 && <div className="lc-recent-section"><p className="lc-recent-heading">Recent solves</p><ul className="lc-recent">
       {stats.recent.map(item => <li key={item.slug}>
         <a href={`https://leetcode.com/problems/${item.slug}/`} target="_blank" rel="noreferrer">{item.title}</a>
         <time dateTime={new Date(item.solvedAt).toISOString()}>{timeAgo(item.solvedAt)}</time>
       </li>)}
-    </ul>}
+    </ul></div>}
   </article>;
 }

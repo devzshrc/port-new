@@ -95,10 +95,7 @@ for (const output of result.outputs) {
 }
 
 const indexPath = path.join(outdir, "index.html");
-const fontLinks = `<link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/fonts/inter.css" />`;
-const template = (await readFile(indexPath, "utf8")).replaceAll('href="./', 'href="/').replaceAll('src="./', 'src="/').replace("</head>", `    ${fontLinks}
-  </head>`);
+const template = (await readFile(indexPath, "utf8")).replaceAll('href="./', 'href="/').replaceAll('src="./', 'src="/');
 
 // Head-only prerender: each route gets its own title, description, canonical, social and structured data tags.
 const withoutHead = (html: string) => html

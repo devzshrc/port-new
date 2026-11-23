@@ -1,19 +1,34 @@
-import { useState } from "react";
-import { CalendarDays, Globe } from "lucide-react";
-import { EmailButton } from "./email-button";
-import { GitHubHeatmap } from "./github-heatmap";
+import { useState, type ReactNode } from "react";
+import { CalendarDays, Globe, Users } from "lucide-react";
+import { Highlighter } from "./ui/highlighter";
 import { TechLogo } from "./tech-logo";
-import { AvailabilityStatus } from "./availability-status";
+import { GitHubHeatmap } from "./github-heatmap";
 import { ContactForm } from "./contact-form";
 import { ThemeToggle } from "./theme-toggle";
 import { LeetCodeWidget } from "./leetcode-widget";
-import { designSkills, education, experience, identity, posts, skills, work } from "../content";
+import { education, experience, identity, posts, work } from "../content";
 import { published } from "../lib/site";
-import portraitAsset from "../assets/devashish-portrait.webp";
-import displayPictureAsset from "../assets/display-picture.webp";
-import bannerAsset from "../assets/banner-hero.webp";
+import awsLogo from "../assets/stack/aws.svg";
+import coolifyLogo from "../assets/stack/coolify.svg";
+import claudeLogo from "../assets/stack/claude.svg";
+import openaiLogo from "../assets/stack/openai.svg";
+import figmaLogo from "../assets/stack/figma.svg";
+import doopLogo from "../assets/stack/doop.png";
+import cloudflareLogo from "../assets/stack/cloudflare.svg";
+import postgresqlLogo from "../assets/stack/postgresql.svg";
+import betterauthLogo from "../assets/stack/betterauth.svg";
+import clerkLogo from "../assets/stack/clerk.svg";
+import zodLogo from "../assets/stack/zod.svg";
+import reactLogo from "../assets/stack/react.svg";
+import nextdotjsLogo from "../assets/stack/nextdotjs.svg";
+import trpcLogo from "../assets/stack/trpc.svg";
+import bannerAsset from "../assets/city-scene.webp";
+import docksPreview from "../assets/case-studies/docks-preview.jpg";
+import orbiterPreview from "../assets/case-studies/orbiter-current.png";
+import schemaPreview from "../assets/case-studies/schema-preview.jpg";
 
-const resumeHref = "/resume.pdf";
+const projectPreviews: Record<string, string> = { Docks: docksPreview, Orbiter: orbiterPreview, Schema: schemaPreview };
+
 const contactNetworks = ["instagram", "x", "github", "linkedin", "cal"];
 
 function SocialIcon({ network }: { network: string }) {
@@ -24,47 +39,114 @@ function SocialIcon({ network }: { network: string }) {
   return <CalendarDays size={14} aria-hidden="true" />;
 }
 
+function Keyword({ children, color }: { children: ReactNode; color: string }) {
+  const [size, setSize] = useState("");
+  const measure = (element: HTMLElement) => {
+    const rect = element.getBoundingClientRect();
+    setSize(`${Math.round(rect.width)} × ${Math.round(rect.height)}`);
+  };
+  return <span className={`intro-keyword keyword-${color}`} data-size={size} onMouseEnter={event => measure(event.currentTarget)} onFocus={event => measure(event.currentTarget)}>{children}<span className="keyword-size" aria-hidden="true">{size}</span></span>;
+}
+
+function ExperienceHighlight({ text }: { text: string }) {
+  const phrases = ["internal CRM tools", "AI agents", "AWS deployments", "friends who keep me happy and sane", "taste for software", "learned and adapted quickly", "computer science from first principles"];
+  const phrase = phrases.find(item => text.includes(item));
+  if (!phrase) return <>{text}</>;
+  const [before, after] = text.split(phrase);
+  return <>{before}<Highlighter action="underline" color="#d6a45a" isView>{phrase}</Highlighter>{after}</>;
+}
+
 export function ReferenceHome() {
-  const skillSets = [
-    { label: "Product design", items: designSkills.flatMap(group => group.items) },
-    { label: "Engineering", items: skills.flatMap(group => group.items) },
-  ];
   const [bannerReady, setBannerReady] = useState(false);
   const projects = published(work).sort((a, b) => a.order - b.order);
   const socials = identity.socials.filter(link => contactNetworks.includes(link.network));
 
-  return <main id="content" className="folio">
-    <img className={bannerReady ? "home-banner is-loaded" : "home-banner"} src={bannerAsset} alt="" aria-hidden="true" width="2000" height="750" onLoad={() => setBannerReady(true)} onError={() => setBannerReady(true)} />
+  return <main id="content" className="folio home">
+    <figure className="home-scene">
+      <img className={bannerReady ? "home-banner is-loaded" : "home-banner"} src={bannerAsset} alt="Pixel-art city scene with a red railway station and busy streets" width="1080" height="1350" onLoad={() => setBannerReady(true)} onError={() => setBannerReady(true)} />
+    </figure>
+
     <section id="top" className="intro">
-      <img className="intro-avatar intro-avatar-desktop" src={displayPictureAsset} alt={identity.name} width="100" height="100" />
-      <img className="intro-avatar intro-avatar-mobile" src={portraitAsset} alt={identity.name} width="100" height="100" />
-      <h1>I’m <strong>{identity.name}</strong> -- a product designer and software engineer.</h1>
-      <p>I design the flows people use and build the features and APIs behind them, whether the problem is my own, someone else's, or everyone's. I have a deep interest in physics, technology, and poetry.</p>
-      <AvailabilityStatus />
-      <div className="intro-actions">
-        <EmailButton />
-        <a className="pill" href={resumeHref} target="_blank" rel="noreferrer">Resume ↗</a>
-      </div>
+      <h1>I’m <Keyword color="blue"><strong>{identity.name}</strong></Keyword>, an <Keyword color="purple">engineer</Keyword> who builds <span className="highlight-ink"><Highlighter action="highlight" color="#b9e2fa" isView><Keyword color="gold">beautiful products</Keyword></Highlighter></span> end to end.</h1>
+      <p>My journey started with <Keyword color="green">backend engineering</Keyword>. Then <Keyword color="purple">AI</Keyword> gave me some awesome superpowers: the <Highlighter action="underline" color="#d6a45a" isView>control and confidence</Highlighter> to ship <Keyword color="gold">production-ready</Keyword>, scalable products.</p>
+      <p>Currently I’m building <Keyword color="orange"><a href="https://orbiter.co.in" target="_blank" rel="noreferrer">Orbiter</a></Keyword> and working as an AI engineer at <Keyword color="orange">Redstring</Keyword>. Say hello at <a href={`mailto:${identity.email}`}>{identity.email}</a>, or find me on <Keyword color="purple"><a href="https://x.com/devzshrc" target="_blank" rel="noreferrer">X</a></Keyword> and <Keyword color="green"><a href="https://github.com/devzshrc" target="_blank" rel="noreferrer">GitHub</a></Keyword>.</p>
     </section>
+
 
     {projects.length > 0 && <section id="work" className="section">
       <h2 className="section-title">Proof of work</h2>
+      <div className="project-grid">
       {projects.map(project => {
         const live = project.links?.find(link => link.label === "Live")?.href;
         const github = project.links?.find(link => link.label === "GitHub")?.href;
         return <article className="work-item" key={project.href}>
+          <a className={`project-art project-art-${project.title.toLowerCase().replace(/[^a-z]/g, "")}`} href={project.title === "Orbiter" ? live : project.href} aria-label={`Explore ${project.title}`}>
+            <img src={projectPreviews[project.title]} alt="" loading="lazy" />
+          </a>
           <div className="work-head">
-            <a className="work-title" href={project.href}>{project.title}</a>
+            <a className="work-title" href={project.title === "Orbiter" ? live : project.href}>{project.title}</a>
             {project.caseStudy && <time dateTime={project.caseStudy.year}>{project.caseStudy.year}</time>}
           </div>
-          <p>{project.description}</p>
+          <p>{project.title === "Orbiter" ? <>{project.description.replace(" Over 650 people have registered.", "")} <span className="highlight-ink"><Highlighter action="highlight" color="#b9e2fa" isView><Users size={15} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px", marginRight: "4px" }} />Over 650 people have registered</Highlighter></span>.</> : project.title === "Docks" ? <>A GitHub review workspace that brings pull requests into one inbox, with <Highlighter action="underline" color="#d6a45a" isView>AI guides and code Q&amp;A</Highlighter> to help you review.</> : project.title === "Schema" ? <>Describe the form you need and Schema drafts the questions, validation, and <Highlighter action="underline" color="#d6a45a" isView>skip rules</Highlighter>. You can edit every part.</> : project.description}</p>
           <div className="work-links">
             {live && <a className="pill" href={live} target="_blank" rel="noreferrer"><Globe size={14} aria-hidden="true" />Live<span className="visually-hidden"> (opens in new tab)</span></a>}
             {github && <a className="pill" href={github} target="_blank" rel="noreferrer"><SocialIcon network="github" />GitHub<span className="visually-hidden"> (opens in new tab)</span></a>}
           </div>
         </article>;
       })}
+      </div>
     </section>}
+
+    <section id="experience" className="section">
+      <h2 className="section-title">Experience & education</h2>
+      <ul className="row-list">
+        {experience.map(entry => <li className="experience-item" key={entry.company}>
+          <div className="experience-details">
+            <div className="experience-summary">
+              <img className="row-logo experience-logo" src={entry.icon} alt="" width="28" height="28" />
+              <span className="row-main"><span className="row-title">{entry.company}</span><span className="experience-role">{entry.role}</span></span>
+              <time>{entry.period}</time>
+            </div>
+            <div className="experience-content">
+              {entry.highlights && <><p className="experience-label">What I work on</p><ul>{entry.highlights.map(highlight => <li key={highlight}><ExperienceHighlight text={highlight} /></li>)}</ul></>}
+              {entry.stack && <div className="experience-tools"><p className="experience-label">Tools</p><ul aria-label="Tools used">{entry.stack.map(tool => <li key={tool} className="experience-tool" data-tool={tool}>{tool === "AWS" ? <img src={awsLogo} alt="" /> : tool === "Coolify" ? <img src={coolifyLogo} alt="" /> : <TechLogo name={tool === "Vercel AI SDK" ? "Vercel" : tool} />}<span>{tool}</span></li>)}</ul></div>}
+            </div>
+          </div>
+        </li>)}
+        {education.map(entry => <li className="experience-item" key={entry.institution}>
+          <div className="experience-details">
+            <div className="experience-summary">
+              <img className="row-logo" src={entry.logo} alt="" width="28" height="28" />
+              <span className="row-main"><span className="row-title">{entry.institution}</span><span className="experience-role">{entry.degree}</span></span>
+              <time>{entry.period}</time>
+            </div>
+            <div className="experience-content">
+              <p className="experience-label">What I took away</p>
+              <ul>{entry.highlights?.map(highlight => <li key={highlight}><ExperienceHighlight text={highlight} /></li>)}</ul>
+            </div>
+          </div>
+        </li>)}
+      </ul>
+    </section>
+
+    <section className="section" id="stack">
+      <h2 className="section-title">Tools I use</h2>
+      <p className="stack-intro">The tools I reach for to design, build, and ship products.</p>
+      <div className="stack-marquee"><div className="stack-marquee-track">
+      {[0, 1].map(copy => <ul className="stack-grid" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+        {[
+          ["Claude Code", "Coding", claudeLogo], ["Codex", "Coding", openaiLogo],
+          ["Figma", "Design", figmaLogo], ["Doop", "Design", doopLogo],
+          ["Cloudflare", "Deployment", cloudflareLogo], ["PostgreSQL", "Database", postgresqlLogo],
+          ["Better Auth", "Auth & access", betterauthLogo], ["Clerk", "Auth & access", clerkLogo],
+          ["Zod", "Validation", zodLogo], ["React", "Frontend", reactLogo],
+          ["Next.js", "Frontend", nextdotjsLogo], ["tRPC", "Type-safe APIs", trpcLogo],
+        ].map(([name, , logo]) => <li className="stack-cell" key={name}>
+          <div className="stack-brand"><img src={logo} alt="" loading="lazy" /><span>{name}</span></div>
+        </li>)}
+      </ul>)}
+      </div></div>
+    </section>
 
     {published(posts).length > 0 && <section id="writing" className="section">
       <div className="section-head">
@@ -90,44 +172,9 @@ export function ReferenceHome() {
       <LeetCodeWidget />
     </section>
 
-    <section id="experience" className="section">
-      <h2 className="section-title">Experience & education</h2>
-      <ul className="row-list">
-        {experience.map(entry => <li key={entry.company}>
-          <img className="row-logo" src={entry.icon} alt={`${entry.company} logo`} width="28" height="28" />
-          <div className="row-main">
-            <span className="row-title">{entry.companyHref ? <a href={entry.companyHref} target="_blank" rel="noreferrer">{entry.company} ↗</a> : entry.company}</span>
-            <p>{entry.role}</p>
-          </div>
-          <time>{entry.period}</time>
-        </li>)}
-        {education.map(entry => <li key={entry.institution}>
-          <img className="row-logo" src={entry.logo} alt={`${entry.institution} logo`} width="28" height="28" />
-          <div className="row-main">
-            <span className="row-title">{entry.institution}</span>
-            <p>{entry.degree}</p>
-          </div>
-          <time>{entry.period}</time>
-        </li>)}
-      </ul>
-    </section>
 
-    <section className="section">
-      <h2 className="section-title">Skills</h2>
-      {skillSets.map(set => <div className="skill-group" key={set.label}>
-        <p className="skill-group-title">{set.label}</p>
-        <div className="skill-marquee">
-          <div className="skill-track">
-            <ul className="skill-set">
-              {set.items.map(item => <li className="skill-chip" key={item}><TechLogo name={item} /><span>{item}</span></li>)}
-            </ul>
-            <ul className="skill-set" aria-hidden="true">
-              {set.items.map(item => <li className="skill-chip" key={item}><TechLogo name={item} /><span>{item}</span></li>)}
-            </ul>
-          </div>
-        </div>
-      </div>)}
-    </section>
+
+
 
     <footer id="contact" className="section contact">
       <h2 className="section-title">Contact</h2>
@@ -136,36 +183,13 @@ export function ReferenceHome() {
       <nav className="contact-links" aria-label="Social profiles">
         {socials.map(link => <a className="pill" key={link.network} href={link.href} target="_blank" rel="noreferrer"><SocialIcon network={link.network} />{link.network === "cal" ? "Book a call" : link.label}</a>)}
       </nav>
-      <nav className="footer-columns" aria-label="Site map">
-        <div>
-          <p className="footer-heading">Navigation</p>
-          <ul>
-            <li><a href="#work">Proof of work</a></li>
-            <li><a href="#experience">Experience</a></li>
-            {published(posts).length > 0 && <li><a href="/blog">Writing</a></li>}
-            <li><a href="/now">Now</a></li>
-            <li><a href="/design-system">Design system</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <p className="footer-heading">Projects</p>
-          <ul>{projects.map(project => <li key={project.href}><a href={project.href}>{project.title}</a></li>)}</ul>
-        </div>
-        <div>
-          <p className="footer-heading">Elsewhere</p>
-          <ul>{socials.filter(link => link.network !== "cal").map(link => <li key={link.network}><a href={link.href} target="_blank" rel="noreferrer">{link.label}</a></li>)}</ul>
-        </div>
-        <div>
-          <p className="footer-heading">Contact</p>
-          <ul>
-            <li><a href={`mailto:${identity.email}`}>{identity.email}</a></li>
-            <li><a href={socials.find(link => link.network === "cal")?.href} target="_blank" rel="noreferrer">Book a call</a></li>
-          </ul>
-        </div>
+      <nav className="footer-quick-links" aria-label="More pages">
+        <a href="/now">Now</a>
+        <a href="/design-system">Design system</a>
+        <a href={`mailto:${identity.email}`}>Email</a>
       </nav>
       <div className="footer-bar">
-        <p className="folio-footer">© {new Date().getFullYear()} {identity.name}. {identity.footer}</p>
+        <p className="folio-footer">© {new Date().getFullYear()} {identity.name}</p>
         <ThemeToggle />
       </div>
     </footer>

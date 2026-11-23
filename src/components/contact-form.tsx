@@ -11,8 +11,11 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
 
-  const update = (field: keyof Values) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const update = (field: keyof Values) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues(current => ({ ...current, [field]: event.target.value }));
+    if (field !== "website") setErrors(current => ({ ...current, [field]: undefined }));
+    if (status === "error") setStatus("idle");
+  };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

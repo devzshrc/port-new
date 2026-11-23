@@ -14,7 +14,7 @@ describe("portfolio helpers", () => {
   });
 
   test("only shows finished work and hides placeholder content", () => {
-    expect(published(work).map(entry => entry.title)).toEqual(["YC Jobs", "Docks", "Schema"]);
+    expect(published(work).map(entry => entry.title)).toEqual(["Orbiter", "Docks", "Schema"]);
     expect(published(posts).map(entry => entry.slug)).toEqual(["inference-engineering"]);
     expect(published(resources)).toEqual([]);
   });
