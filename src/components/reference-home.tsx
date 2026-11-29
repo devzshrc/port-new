@@ -27,7 +27,7 @@ import docksPreview from "../assets/case-studies/docks-preview.jpg";
 import orbiterPreview from "../assets/case-studies/orbiter-current.png";
 import schemaPreview from "../assets/case-studies/schema-preview.jpg";
 
-const projectPreviews: Record<string, string> = { Docks: docksPreview, Orbiter: orbiterPreview, Schema: schemaPreview };
+const projectPreviews: Record<string, string> = { Docks: docksPreview, Obby: orbiterPreview, Schema: schemaPreview };
 
 const contactNetworks = ["instagram", "x", "github", "linkedin", "cal"];
 
@@ -69,7 +69,7 @@ export function ReferenceHome() {
     <section id="top" className="intro">
       <h1>I’m <Keyword color="blue"><strong>{identity.name}</strong></Keyword>, an <Keyword color="purple">engineer</Keyword> who builds <span className="highlight-ink"><Highlighter action="highlight" color="#b9e2fa" isView><Keyword color="gold">beautiful products</Keyword></Highlighter></span> end to end.</h1>
       <p>My journey started with <Keyword color="green">backend engineering</Keyword>. Then <Keyword color="purple">AI</Keyword> gave me some awesome superpowers: the <Highlighter action="underline" color="#d6a45a" isView>control and confidence</Highlighter> to ship <Keyword color="gold">production-ready</Keyword>, scalable products.</p>
-      <p>Currently I’m building <Keyword color="orange"><a href="https://orbiter.co.in" target="_blank" rel="noreferrer">Orbiter</a></Keyword> and working as an AI engineer at <Keyword color="orange">Redstring</Keyword>. Say hello at <a href={`mailto:${identity.email}`}>{identity.email}</a>, or find me on <Keyword color="purple"><a href="https://x.com/devzshrc" target="_blank" rel="noreferrer">X</a></Keyword> and <Keyword color="green"><a href="https://github.com/devzshrc" target="_blank" rel="noreferrer">GitHub</a></Keyword>.</p>
+      <p>Currently I’m building <Keyword color="orange"><a href="https://obby.in" target="_blank" rel="noreferrer">Obby</a></Keyword> and working as an AI engineer at <Keyword color="orange">Redstring</Keyword>. Say hello at <a href={`mailto:${identity.email}`}>{identity.email}</a>, or find me on <Keyword color="purple"><a href="https://x.com/devzshrc" target="_blank" rel="noreferrer">X</a></Keyword> and <Keyword color="green"><a href="https://github.com/devzshrc" target="_blank" rel="noreferrer">GitHub</a></Keyword>.</p>
     </section>
 
 
@@ -80,14 +80,14 @@ export function ReferenceHome() {
         const live = project.links?.find(link => link.label === "Live")?.href;
         const github = project.links?.find(link => link.label === "GitHub")?.href;
         return <article className="work-item" key={project.href}>
-          <a className={`project-art project-art-${project.title.toLowerCase().replace(/[^a-z]/g, "")}`} href={project.title === "Orbiter" ? live : project.href} aria-label={`Explore ${project.title}`}>
+          <a className={`project-art project-art-${project.title.toLowerCase().replace(/[^a-z]/g, "")}`} href={project.title === "Obby" ? live : project.href} aria-label={`Explore ${project.title}`}>
             <img src={projectPreviews[project.title]} alt="" loading="lazy" />
           </a>
           <div className="work-head">
-            <a className="work-title" href={project.title === "Orbiter" ? live : project.href}>{project.title}</a>
+            <a className="work-title" href={project.title === "Obby" ? live : project.href}>{project.title}</a>
             {project.caseStudy && <time dateTime={project.caseStudy.year}>{project.caseStudy.year}</time>}
           </div>
-          <p>{project.title === "Orbiter" ? <>{project.description.replace(" Over 650 people have registered.", "")} <span className="highlight-ink"><Highlighter action="highlight" color="#b9e2fa" isView><Users size={15} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px", marginRight: "4px" }} />Over 650 people have registered</Highlighter></span>.</> : project.title === "Docks" ? <>A GitHub review workspace that brings pull requests into one inbox, with <Highlighter action="underline" color="#d6a45a" isView>AI guides and code Q&amp;A</Highlighter> to help you review.</> : project.title === "Schema" ? <>Describe the form you need and Schema drafts the questions, validation, and <Highlighter action="underline" color="#d6a45a" isView>skip rules</Highlighter>. You can edit every part.</> : project.description}</p>
+          <p>{project.title === "Obby" ? <>{project.description.replace(" Over 650 people have registered.", "")} <span className="highlight-ink"><Highlighter action="highlight" color="#b9e2fa" isView><Users size={15} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px", marginRight: "4px" }} />Over 650 people have registered</Highlighter></span>.</> : project.title === "Docks" ? <>A GitHub review workspace that brings pull requests into one inbox, with <Highlighter action="underline" color="#d6a45a" isView>AI guides and code Q&amp;A</Highlighter> to help you review.</> : project.title === "Schema" ? <>Describe the form you need and Schema drafts the questions, validation, and <Highlighter action="underline" color="#d6a45a" isView>skip rules</Highlighter>. You can edit every part.</> : project.description}</p>
           <div className="work-links">
             {live && <a className="pill" href={live} target="_blank" rel="noreferrer"><Globe size={14} aria-hidden="true" />Live<span className="visually-hidden"> (opens in new tab)</span></a>}
             {github && <a className="pill" href={github} target="_blank" rel="noreferrer"><SocialIcon network="github" />GitHub<span className="visually-hidden"> (opens in new tab)</span></a>}

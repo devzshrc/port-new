@@ -151,11 +151,11 @@ export const identity: SiteIdentity = {
 
 export const work: WorkItem[] = [
   {
-    title: "Orbiter",
+    title: "Obby",
     description: "Find startup jobs, reach out to founders, and track applications in one place. Over 650 people have registered.",
     href: "/work/yc-jobs",
     links: [
-      { label: "Live", href: "https://orbiter.co.in" },
+      { label: "Live", href: "https://obby.in" },
       { label: "GitHub", href: "https://github.com/devzshrc/yc" },
     ],
     caseStudy: {
@@ -165,7 +165,7 @@ export const work: WorkItem[] = [
       stack: ["React", "TypeScript", "Hono", "PostgreSQL", "Drizzle", "Better Auth", "Zod", "Bun", "OpenAI", "Groq", "Cloudflare Workers"],
       body: [
         { type: "heading", text: "Overview" },
-        { type: "paragraph", text: "Orbiter brings startup job discovery and recruiting into one product. Job seekers can find roles, see resume matches, and track applications. Recruiters can publish jobs, review candidates, and source leads." },
+        { type: "paragraph", text: "Obby brings startup job discovery and recruiting into one product. Job seekers can find roles, see resume matches, and track applications. Recruiters can publish jobs, review candidates, and source leads." },
         { type: "heading", text: "Job search" },
         { type: "list", items: [
           "Browser-based resume matching scores roles from 0 to 100 using skills, experience, domain, remote, and visa signals, with reasons and cautions.",

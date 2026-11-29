@@ -340,7 +340,7 @@ figure.code-block { position: relative; }
 .project-art { position: relative; display: grid; aspect-ratio: 1.45; overflow: hidden; place-items: center; border: 1px solid var(--hairline); border-radius: 5px; background: #dce4ef; color: #343a55 !important; font-size: 70px; line-height: 1; transition: transform 180ms ease; }
 
 .project-art img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.project-art-orbiter { background: radial-gradient(circle at 50% 45%, #f5c38f, #e9a478 38%, #c66d65); color: #fff6e9 !important; }
+.project-art-obby { background: radial-gradient(circle at 50% 45%, #f5c38f, #e9a478 38%, #c66d65); color: #fff6e9 !important; }
 .project-art-schema { background: #e8e4f2; color: #766f9d !important; font-family: Georgia, serif; }
 .project-art-label { position: absolute; bottom: 14px; left: 16px; padding: 5px 8px; border-radius: 3px; background: #fffdf2df; color: #383838; font: 600 12px/1 var(--font); }
 .home .work-head { margin-top: 14px; }
