@@ -322,7 +322,7 @@ figure.code-block { position: relative; }
 
 
 /* A quieter, personal homepage: reading first, projects close at hand. */
-.home.folio { width: min(100%, 720px); padding: 148px 32px 72px; font-size: 16px; line-height: 1.65; }
+.home.folio { width: min(100%, 720px); padding: 72px 32px 72px; font-size: 16px; line-height: 1.65; }
 .home .intro { max-width: 590px; margin: 0; }
 .home .intro h1 { color: var(--secondary); font-size: 16px; font-weight: 400; line-height: 1.65; letter-spacing: 0; }
 .home .intro h1 strong { font-weight: 600; }
@@ -353,7 +353,7 @@ figure.code-block { position: relative; }
 .home .section-head { margin-bottom: 24px; }
 .home .contact { padding-top: 28px; border-top: 1px solid var(--hairline); }
 @media (max-width: 560px) {
-  .home.folio { padding: 80px 24px 56px; }
+  .home.folio { padding: 40px 24px 56px; }
   .home-scene { margin: 0 0 36px; }
   .home .section { margin-top: 64px; }
   .project-grid { grid-template-columns: 1fr; gap: 32px; }
