@@ -1,7 +1,7 @@
 import { useId, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import {
   IconArrowUpRight, IconBolt, IconBrandGithubFilled, IconBriefcaseFilled, IconCalendarFilled,
-  IconChevronDown, IconFileCvFilled, IconForms, IconGitPullRequest, IconMailFilled,
+  IconChevronDown, IconCloud, IconFileCvFilled, IconForms, IconGitPullRequest, IconMailFilled,
   IconMessageFilled, IconSchool,
 } from "@tabler/icons-react";
 import { TechLogo } from "./tech-logo";
@@ -34,6 +34,7 @@ const projectLogos: Record<string, string> = { Obby: obbyLogo };
 const projectTiles: Record<string, { icon: TablerIcon; color: TileColor }> = {
   Docks: { icon: IconGitPullRequest, color: "blue" },
   Schema: { icon: IconForms, color: "violet" },
+  "Go Cloud": { icon: IconCloud, color: "blue" },
 };
 
 /** Official marks in their own colours (Simple Icons, CC0, plus the multi-colour Figma and AWS marks). */
