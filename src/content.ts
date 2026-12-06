@@ -5,6 +5,11 @@ import redstringIcon from "./assets/redstring-favicon.png";
 import coverPortfolio from "./assets/cover-portfolio.svg";
 import inferenceCover from "./assets/inference-cover.webp";
 import docksReviews from "./assets/case-studies/docks-reviews.jpg";
+import obbyApp from "./assets/case-studies/obby-app.jpg";
+import schemaPreview from "./assets/case-studies/schema-preview.jpg";
+import obbyLanding from "./assets/landing/obby.jpg";
+import docksLanding from "./assets/landing/docks.jpg";
+import schemaLanding from "./assets/landing/schema.jpg";
 import inferenceGuide from "./content/posts/inference-engineering.txt" with { type: "text" };
 import { parseMarkdown } from "./lib/markdown";
 
@@ -44,6 +49,14 @@ export type WorkItem = {
   href: string;
   external?: boolean;
   links?: { label: string; href: string }[];
+  /** One line of evidence shown on the homepage card. */
+  outcome?: string;
+  /** A few words for the one-line homepage row. */
+  tagline?: string;
+  /** Product screenshot for the homepage card and the case study. `tint` picks the stage colour token in home.css. */
+  preview?: { src: string; alt: string; tint: "warm" | "blue" | "lilac" };
+  /** Light-mode screenshot of the live landing page, shown in the floating hover preview. `host` is the address it shows. */
+  landing?: { src: string; host: string };
   caseStudy?: CaseStudy;
   order: number;
   status: PublicationStatus;
@@ -118,12 +131,12 @@ export type Post = {
 export const profileLinks = () => identity.socials.filter(link => link.network !== "cal").map(link => link.href);
 
 /** Homepage title and description: name, role and the work it's known for. */
-export const homeTitle = "Devashish: Product Designer and Software Engineer";
-export const homeDescription = "Product designer and software engineer. Selected case studies, writing and experience from Devashish.";
+export const homeTitle = "Devashish: Product Engineer";
+export const homeDescription = "Devashish is a product engineer who designs and builds software end to end: the flows, the interface and the APIs behind them.";
 
 export const identity: SiteIdentity = {
   name: "Devashish",
-  role: "Product Designer and Software Engineer",
+  role: "Product Engineer",
   location: "India",
   domain: "devzshrc.in",
   email: "work@devzshrc.in",
@@ -152,8 +165,12 @@ export const identity: SiteIdentity = {
 export const work: WorkItem[] = [
   {
     title: "Obby",
-    description: "Find startup jobs, reach out to founders, and track applications in one place. Over 650 people have registered.",
+    description: "Find startup jobs, reach out to founders, and track applications in one place.",
     href: "/work/yc-jobs",
+    outcome: "650+ people registered",
+    tagline: "Startup job search agent.",
+    landing: { src: obbyLanding, host: "obby.in" },
+    preview: { src: obbyApp, alt: "Obby’s Discover view: a filterable list of startup jobs, with Today and Applications in the sidebar.", tint: "warm" },
     links: [
       { label: "Live", href: "https://obby.in" },
       { label: "GitHub", href: "https://github.com/devzshrc/yc" },
@@ -189,6 +206,10 @@ export const work: WorkItem[] = [
     title: "Docks",
     description: "A GitHub review workspace that brings pull requests into one inbox, with AI guides and code Q&A to help you review.",
     href: "/work/docks",
+    outcome: "Splits large pull requests into 100-file chunks for AI review",
+    tagline: "Pull request reviews with AI guides.",
+    landing: { src: docksLanding, host: "app.devzshrc.in" },
+    preview: { src: docksReviews, alt: "The Docks Reviews board, with a column for each review stage.", tint: "blue" },
     links: [
       { label: "Live", href: "https://app.devzshrc.in" },
       { label: "GitHub", href: "https://github.com/devzshrc/docks" },
@@ -201,7 +222,6 @@ export const work: WorkItem[] = [
       body: [
         { type: "heading", text: "Overview" },
         { type: "paragraph", text: "Docks brings GitHub pull request reviews into one workspace. Reviewers can find requested reviews, inspect diffs, ask questions, submit feedback, and coordinate follow-ups." },
-        { type: "figure", src: docksReviews, alt: "Docks Reviews board showing pull requests by review stage", caption: "The Reviews board shows each pull request’s review stage." },
         { type: "heading", text: "Review workflow" },
         { type: "list", items: [
           "A unified inbox and diff viewer bring review requests, comments, and approvals together.",
@@ -226,6 +246,10 @@ export const work: WorkItem[] = [
     title: "Schema",
     description: "Describe the form you need and Schema drafts the questions, validation, and skip rules. You can edit every part.",
     href: "/work/schema",
+    outcome: "AI output is validated before it reaches the editor",
+    tagline: "Forms drafted from one sentence.",
+    landing: { src: schemaLanding, host: "notyourtypeformx-web.vercel.app" },
+    preview: { src: schemaPreview, alt: "Schema’s landing page: Forms that build themselves.", tint: "lilac" },
     links: [
       { label: "Live", href: "https://notyourtypeformx-web.vercel.app/" },
       { label: "GitHub", href: "https://github.com/devzshrc/notyourtypeformx" },
@@ -346,7 +370,7 @@ export const resources: ResourceItem[] = [
 export const posts: Post[] = [
   {
     slug: "inference-engineering",
-    title: "Inference Engineering: A Complete Beginner's Guide",
+    title: "Inference Engineering: A Complete Beginner’s Guide",
     excerpt: "A first-principles learning roadmap from zero to advanced, for developers with a backend engineering background.",
     date: "October 22, 2026",
     cover: inferenceCover,
@@ -374,15 +398,16 @@ export const posts: Post[] = [
 
 /* Design system: values copied from src/index.css and src/components/reference-home.css. Update both when a token changes. */
 export const colourTokens = [
-  { name: "Page", token: "--page", light: "#fbfbfb", dark: "#0f0f10" },
-  { name: "Primary text", token: "--primary", light: "#262626", dark: "#f5f5f5" },
-  { name: "Strong text", token: "--strong", light: "#171717", dark: "#f0f0f0" },
-  { name: "Secondary text", token: "--secondary", light: "#666666", dark: "#a3a3a3" },
-  { name: "Tertiary text", token: "--tertiary", light: "#737373", dark: "#8a8a8a" },
-  { name: "Faint text", token: "--faint", light: "#a3a3a3", dark: "#7a7a7a" },
-  { name: "Hairline", token: "--hairline", light: "#e5e5e5", dark: "#2a2a2d" },
-  { name: "Surface", token: "--surface", light: "#f5f5f5", dark: "#1c1c1f" },
-  { name: "Link and focus", token: "--link", light: "#0f4bf1", dark: "#7aa7ff" },
+  { name: "Page", token: "--page", value: "#fafaf9" },
+  { name: "Card", token: "--card", value: "#ffffff" },
+  { name: "Strong text", token: "--strong", value: "#0a0a0a" },
+  { name: "Primary text", token: "--primary", value: "#171717" },
+  { name: "Secondary text", token: "--secondary", value: "#525252" },
+  { name: "Tertiary text", token: "--tertiary", value: "#6f6f6f" },
+  { name: "Hairline", token: "--hairline", value: "#e7e5e4" },
+  { name: "Surface", token: "--surface", value: "#f5f5f4" },
+  { name: "Dotted underline", token: "--dot", value: "#a3a3a3" },
+  { name: "Input border", token: "--input-border", value: "#8c8c8c" },
 ];
 
 export const motionTokens = [
@@ -392,9 +417,9 @@ export const motionTokens = [
 
 export const accessibilityRules = [
   "Links and buttons show a 2px focus ring, offset 3px, in the link colour.",
-  "Reduced motion: when the system asks for it, transitions and animations are cut to near zero, and the skills row stops scrolling.",
+  "Reduced motion: when the system asks for it, transitions and animations are cut to near zero, and nothing moves on its own.",
   "Hover effects only apply to devices with a fine pointer, so taps on touch screens don't leave a stuck state.",
-  "Each colour pair is set for both light and dark themes. Readers switch between them with the theme toggle in the footer.",
+  "One light theme. Every text colour meets WCAG AA on both the page and white cards, and input borders meet 3:1.",
   "Project links that open in a new tab say so for screen readers. Content images have alt text, and decorative images are hidden from them.",
   "Pages use landmark elements: a main region, a header, a footer, and labelled navigation.",
 ];

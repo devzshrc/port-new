@@ -1,14 +1,26 @@
 import type { ContentBlock } from "../content";
 
+/** Typographic punctuation for rendered prose: curly quotes and apostrophes, the ellipsis character, em dashes. Never applied to code. */
+export function smartPunctuation(text: string) {
+  return text
+    .replace(/\.\.\./g, "…")
+    .replace(/ -- /g, " — ")
+    .replace(/(\w)'(\w)/g, "$1’$2")
+    .replace(/(^|[\s([{—-])'/g, "$1‘")
+    .replace(/'/g, "’")
+    .replace(/(^|[\s([{—-])"/g, "$1“")
+    .replace(/"/g, "”");
+}
+
 /** Plain text for the blog: markdown markers are removed, the words are kept. */
 function inline(text: string) {
-  return text
+  return smartPunctuation(text
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/\*\*(.+?)\*\*/g, "$1")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1$2")
     .replace(/\\times/g, "×")
-    .trim();
+    .trim());
 }
 
 const listItem = /^(\s*)([-*]|\d+\.)\s+(.*)$/;

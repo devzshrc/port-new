@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, navigateEvent } from "./components/link";
 import { flushSync } from "react-dom";
 import { homeTitle, identity, posts, profileLinks, resources, work, type ContentBlock, type Post, type ResourceItem } from "./content";
 import { DesignSystemContent } from "./components/design-system";
@@ -9,24 +10,10 @@ import { MermaidDiagram } from "./components/mermaid-diagram";
 import { AuthorCard, ShareRow } from "./components/post-parts";
 import "./index.css";
 import "./components/reference-home.css";
+import "./components/site.css";
 import { ReferenceHome } from "./components/reference-home";
-
-const navigateEvent = "app:navigate";
-
-export function navigate(href: string) {
-  const url = new URL(href, window.location.origin);
-  if (url.origin !== window.location.origin || (url.hash && url.pathname === window.location.pathname)) {
-    if (url.origin === window.location.origin) window.location.hash = url.hash;
-    else window.open(url.href, "_blank", "noreferrer");
-    return;
-  }
-  if (url.hash) {
-    window.location.href = url.href;
-    return;
-  }
-  window.history.pushState({}, "", url);
-  window.dispatchEvent(new Event(navigateEvent));
-}
+import { SiteFooter, SiteHeader } from "./components/site-chrome";
+import { IconArrowUpRight } from "@tabler/icons-react";
 
 function withTransition(update: () => void) {
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -50,17 +37,6 @@ function usePathname() {
     };
   }, []);
   return pathname;
-}
-
-function Link({ href, children, className, ariaLabel }: { href: string; children: ReactNode; className?: string; ariaLabel?: string }) {
-  const external = /^(https?:|mailto:)/.test(href);
-  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (external || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (new URL(href, window.location.origin).hash) return;
-    event.preventDefault();
-    navigate(href);
-  };
-  return <a href={href} className={className} aria-label={ariaLabel} onClick={onClick} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>{children}</a>;
 }
 
 function Metadata({ route }: { route: ReturnType<typeof matchRoute> }) {
@@ -140,14 +116,6 @@ function Metadata({ route }: { route: ReturnType<typeof matchRoute> }) {
   return null;
 }
 
-function Header() {
-  return <header className="site-header"><Link href="/" className="site-wordmark" ariaLabel={`${identity.name} home`}>{identity.name}</Link><nav aria-label="Primary navigation"><ul>{identity.navigation.map(item => <li key={item.label}><Link href={item.href}>{item.label}</Link></li>)}</ul></nav></header>;
-}
-
-function InteriorFooter() {
-  return <footer className="interior-footer"><div><nav aria-label="Footer navigation"><Link href="/">Home</Link><Link href="/#work">Work</Link><Link href="/#contact">Contact</Link></nav><p>© {new Date().getFullYear()} {identity.name}. {identity.footer}</p></div></footer>;
-}
-
 function HomePage({ route }: { route: ReturnType<typeof matchRoute> }) {
   return <><Metadata route={route} /><ReferenceHome /></>;
 }
@@ -159,22 +127,20 @@ function ArchiveCard({ resource }: { resource: ResourceItem }) {
 
 function ResourcesPage({ route }: { route: ReturnType<typeof matchRoute> }) {
   if (!published(resources).length) return <NotFoundPage route={{ kind: "not-found" }} />;
-  return <><Metadata route={route} /><Header /><main id="content" className="archive-page"><header className="archive-heading"><h1>Resources</h1><p>Build notes, guides and useful collections.</p></header><div className="archive-grid">{published(resources).map(resource => <ArchiveCard key={resource.slug} resource={resource} />)}</div></main><InteriorFooter /></>;
+  return <><Metadata route={route} /><div className="page"><SiteHeader /><main id="content" className="page-main archive-page"><header className="archive-heading"><h1>Resources</h1><p>Build notes, guides and useful collections.</p></header><div className="archive-grid">{published(resources).map(resource => <ArchiveCard key={resource.slug} resource={resource} />)}</div></main><SiteFooter /></div></>;
 }
 
 function BlogPage({ route }: { route: ReturnType<typeof matchRoute> }) {
   const entries = published(posts);
   if (!entries.length) return <NotFoundPage route={{ kind: "not-found" }} />;
-  return <><Metadata route={route} /><main id="content" className="folio writing">
-    <Link className="back-link" href="/">← Home</Link>
+  return <><Metadata route={route} /><div className="page"><SiteHeader active="/blog" /><main id="content" className="page-main folio writing">
     <header className="project-intro">
       <h1>Writing</h1>
       <p>Notes on product engineering and building useful software.</p>
     </header>
     <BlogIndex entries={entries} />
     <SubscribeForm />
-    <p className="folio-footer">© {new Date().getFullYear()} {identity.name}. {identity.footer}</p>
-  </main></>;
+  </main><SiteFooter /></div></>;
 }
 
 function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
@@ -200,7 +166,7 @@ function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
 function ResourcePage({ slug, route }: { slug: string; route: ReturnType<typeof matchRoute> }) {
   const resource = published(resources).find(entry => entry.slug === slug);
   if (!resource || resource.externalUrl || !resource.body) return <NotFoundPage route={{ kind: "not-found" }} />;
-  return <><Metadata route={route} /><Header /><main id="content" className="resource-detail"><article><header className="entry-header"><p className="eyebrow">Resource</p><h1>{resource.title}</h1><p>{resource.description}</p></header><img className="resource-hero" src={resource.cover} alt={resource.coverAlt} width="840" height="500" /><ContentBlocks blocks={resource.body} />{resource.actionLabel && <Link className="primary-button" href="/">{resource.actionLabel} →</Link>}</article></main><InteriorFooter /></>;
+  return <><Metadata route={route} /><div className="page"><SiteHeader /><main id="content" className="page-main resource-detail"><article><header className="entry-header"><p className="eyebrow">Resource</p><h1>{resource.title}</h1><p>{resource.description}</p></header><img className="resource-hero" src={resource.cover} alt={resource.coverAlt} width="840" height="500" /><ContentBlocks blocks={resource.body} />{resource.actionLabel && <Link className="primary-button" href="/">{resource.actionLabel} →</Link>}</article></main><SiteFooter /></div></>;
 }
 
 function BlogPostPage({ slug, route }: { slug: string; route: ReturnType<typeof matchRoute> }) {
@@ -211,8 +177,7 @@ function BlogPostPage({ slug, route }: { slug: string; route: ReturnType<typeof 
   const { newer, older } = neighbours(post, list);
   const series = seriesPart(post, list);
   const project = post.project ? work.find(entry => entry.caseStudy?.slug === post.project) : undefined;
-  return <><Metadata route={route} /><main id="content" className="folio post">
-    <Link className="back-link" href="/blog">← All writing</Link>
+  return <><Metadata route={route} /><div className="page"><SiteHeader active="/blog" /><main id="content" className="page-main folio post">
     {post.status === "draft" && <p className="draft-banner">Draft preview. This post is not published.</p>}
     <header className="post-header">
       <p className="post-meta">
@@ -232,23 +197,25 @@ function BlogPostPage({ slug, route }: { slug: string; route: ReturnType<typeof 
     <AuthorCard />
     <PostNav newer={newer} older={older} />
     <RelatedPosts items={relatedPosts(post, list)} />
-    <p className="folio-footer">© {new Date().getFullYear()} {identity.name}. {identity.footer}</p>
-  </main></>;
+  </main><SiteFooter /></div></>;
 }
 
 function WorkPage({ slug, route }: { slug: string; route: ReturnType<typeof matchRoute> }) {
   const entry = findCaseStudy(work, slug);
   if (!entry?.caseStudy) return <NotFoundPage route={{ kind: "not-found" }} />;
   const { caseStudy } = entry;
-  return <><Metadata route={route} /><main id="content" className="folio project">
-    <Link className="back-link" href="/#work">← All projects</Link>
-    <header className="project-intro">
+  return <><Metadata route={route} /><div className="page"><SiteHeader /><main id="content" className="page-main folio project">
+    <header className="project-intro case-intro">
       <h1>{entry.title}</h1>
-      <p>{entry.description}</p>
-      <p className="project-meta">{caseStudy.role} · {caseStudy.year}</p>
-      <p className="project-stack">{caseStudy.stack.join(" · ")}</p>
+      <p className="case-lede">{entry.description}</p>
+      {entry.links && <div className="hero-actions">{entry.links.map((link, index) => <a key={link.label} className={index === 0 ? "button-primary" : "button-secondary"} href={link.href} target="_blank" rel="noreferrer">{link.label === "Live" ? `Open ${entry.title}` : "View code"}<IconArrowUpRight size={14} stroke={2} aria-hidden="true" /><span className="visually-hidden"> (opens in new tab)</span></a>)}</div>}
     </header>
-    {entry.links && <div className="intro-actions">{entry.links.map((link, index) => <a key={link.label} className={index === 0 ? "button-primary" : "pill"} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>}
+    {entry.preview && <figure className="case-stage project-card" data-tint={entry.preview.tint}><div className="project-stage"><img src={entry.preview.src} alt={entry.preview.alt} /></div></figure>}
+    <dl className="case-meta">
+      <div><dt>Role</dt><dd>{caseStudy.role}</dd></div>
+      <div><dt>Year</dt><dd>{caseStudy.year}</dd></div>
+      <div><dt>Stack</dt><dd>{caseStudy.stack.join(", ")}</dd></div>
+    </dl>
     <div className="project-body"><ContentBlocks blocks={caseStudy.body} /></div>
     {published(posts).some(post => post.project === caseStudy.slug) && <section className="related">
       <h2 className="section-title">Writing about this project</h2>
@@ -259,32 +226,27 @@ function WorkPage({ slug, route }: { slug: string; route: ReturnType<typeof matc
         </li>)}
       </ul>
     </section>}
-    <p className="folio-footer">© {new Date().getFullYear()} {identity.name}. {identity.footer}</p>
-  </main></>;
+  </main><SiteFooter /></div></>;
 }
 
 function NowPage({ route }: { route: ReturnType<typeof matchRoute> }) {
-  return <><Metadata route={route} /><main id="content" className="folio writing">
-    <Link className="back-link" href="/">← Home</Link>
+  return <><Metadata route={route} /><div className="page"><SiteHeader active="/now" /><main id="content" className="page-main folio writing">
     <header className="project-intro">
       <h1>Now</h1>
       <p>{identity.now.text}</p>
       <p className="project-meta">Updated {identity.now.updated}</p>
     </header>
-    <p className="folio-footer">© {new Date().getFullYear()} {identity.name}. {identity.footer}</p>
-  </main></>;
+  </main><SiteFooter /></div></>;
 }
 
 function DesignSystemPage({ route }: { route: ReturnType<typeof matchRoute> }) {
-  return <><Metadata route={route} /><main id="content" className="folio writing design-system">
-    <Link className="back-link" href="/">← Home</Link>
+  return <><Metadata route={route} /><div className="page"><SiteHeader /><main id="content" className="page-main folio writing design-system">
     <DesignSystemContent />
-    <p className="folio-footer">© {new Date().getFullYear()} {identity.name}. {identity.footer}</p>
-  </main></>;
+  </main><SiteFooter /></div></>;
 }
 
 function NotFoundPage({ route }: { route: ReturnType<typeof matchRoute> }) {
-  return <><Metadata route={route} /><Header /><main id="content" className="not-found"><p>404</p><h1>That page isn't here.</h1><span>The link may be old, or the page may have moved.</span><Link href="/">Return home →</Link></main><InteriorFooter /></>;
+  return <><Metadata route={route} /><div className="page"><SiteHeader /><main id="content" className="page-main not-found"><p>404</p><h1>That page isn’t here.</h1><span>The link may be old, or the page may have moved.</span><Link href="/">Return home →</Link></main><SiteFooter /></div></>;
 }
 
 function Page({ route }: { route: ReturnType<typeof matchRoute> }) {

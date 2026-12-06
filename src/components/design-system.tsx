@@ -13,11 +13,10 @@ export function DesignSystemContent() {
       <h2 className="section-title">Colour</h2>
       <ul className="ds-list ds-swatches">
         {colourTokens.map(color => <li key={color.token}>
-          <span className="ds-swatch" style={{ background: color.light }} aria-hidden="true" />
-          <span className="ds-swatch" style={{ background: color.dark }} aria-hidden="true" />
+          <span className="ds-swatch" style={{ background: color.value }} aria-hidden="true" />
           <div>
             <p className="ds-swatch-name">{color.name}</p>
-            <p className="ds-meta"><code>{color.token}</code> · light {color.light} · dark {color.dark}</p>
+            <p className="ds-meta"><code>{color.token}</code> · {color.value}</p>
           </div>
         </li>)}
       </ul>
@@ -26,10 +25,11 @@ export function DesignSystemContent() {
     <section className="ds-section">
       <h2 className="section-title">Type</h2>
       <div className="ds-stack">
-        <p className="ds-type-title">Page title, 20px, medium</p>
-        <p className="ds-type-body">Body text, 16px with a 1.6 line height. Long reading lines stay near 650px wide.</p>
-        <p className="ds-type-small">Small text, 14px, for captions, dates and footers.</p>
-        <p className="ds-type-label">Section label, 12px, semibold</p>
+        <p className="ds-type-display">Name, 24px Schibsted Grotesk, medium, −2.5% tracking</p>
+        <p className="ds-type-title">Page title, 26–32px, medium</p>
+        <p className="ds-type-body">Body text, 16px with a 1.6 line height, in one 672px column.</p>
+        <p className="ds-type-small">Small text, 13–14px, for captions, card labels and footers.</p>
+        <p className="ds-type-label">Section label, 14px system mono, uppercase</p>
       </div>
     </section>
 
@@ -38,10 +38,9 @@ export function DesignSystemContent() {
       <div className="ds-stack">
         <div className="ds-row">
           <a className="button-primary" href="/#contact">Primary button</a>
-          <a className="pill" href="/#work">Pill link</a>
-          <span className="skill-chip"><span>Chip</span></span>
+          <a className="button-secondary" href="/#work">Secondary button</a>
         </div>
-        <p className="ds-meta">Buttons and pills are 36px tall. Presses scale to 97%.</p>
+        <p className="ds-meta">Buttons are 36px tall with an 8px radius. Cards are white, 12px radius, with a layered shadow that deepens on hover. Icon tiles use a vertical gradient with an inset, offset ring. Links use a dotted underline. Presses scale to 97%.</p>
       </div>
     </section>
 

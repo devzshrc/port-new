@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { parseMarkdown } from "./markdown";
+import { parseMarkdown, smartPunctuation } from "./markdown";
 
 describe("parseMarkdown", () => {
   test("keeps headings, paragraphs and lists, and drops the page title", () => {
@@ -26,4 +26,9 @@ describe("parseMarkdown", () => {
       { type: "paragraph", text: "y = wx + b" },
     ]);
   });
+});
+
+test("smartPunctuation curls quotes and apostrophes and swaps ellipses and dashes", () => {
+  expect(smartPunctuation("there's a \"cache\" -- and more...")).toBe("there’s a “cache” — and more…");
+  expect(smartPunctuation("'quoted' and the 90's")).toBe("‘quoted’ and the 90’s");
 });

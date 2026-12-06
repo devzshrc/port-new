@@ -1,3 +1,4 @@
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { useState } from "react";
 import { identity } from "../content";
 
@@ -21,8 +22,8 @@ export function ShareRow({ title }: { title: string }) {
     <p className="share-label">Share this article</p>
     <div className="share-actions">
       <button type="button" className="pill" onClick={copy}>{copied ? "Copied" : "Copy link"}</button>
-      <a className="pill" href={`https://x.com/intent/post?url=${url}&text=${text}`} target="_blank" rel="noreferrer">X ↗</a>
-      <a className="pill" href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a className="pill" href={`https://x.com/intent/post?url=${url}&text=${text}`} target="_blank" rel="noreferrer">X<IconArrowUpRight size={14} stroke={2} aria-hidden="true" /></a>
+      <a className="pill" href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`} target="_blank" rel="noreferrer">LinkedIn<IconArrowUpRight size={14} stroke={2} aria-hidden="true" /></a>
     </div>
   </div>;
 }

@@ -2,16 +2,15 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { ContentBlock, Post } from "../content";
 import { allTags, filterPosts, tocEntries } from "../lib/posts";
 
-/* Shiki is built from its core, with one language and two themes, and each language loads the first time a block uses it. */
+/* Shiki is built from its core, with one light theme, and each language loads the first time a block uses it. */
 type Highlighter = Awaited<ReturnType<typeof createHighlight>>;
 async function createHighlight() {
-  const [core, engine, light, dark] = await Promise.all([
+  const [core, engine, light] = await Promise.all([
     import("shiki/core"),
     import("shiki/engine/javascript"),
     import("shiki/themes/github-light"),
-    import("shiki/themes/github-dark"),
   ]);
-  return core.createHighlighterCore({ themes: [light.default as never, dark.default as never], langs: [], engine: engine.createJavaScriptRegexEngine() });
+  return core.createHighlighterCore({ themes: [light.default as never], langs: [], engine: engine.createJavaScriptRegexEngine() });
 }
 const languageLoaders: Record<string, () => Promise<{ default: unknown }>> = {
   typescript: () => import("shiki/langs/typescript"),
@@ -33,7 +32,7 @@ async function highlight(code: string, lang: string) {
     if (!loader) return null;
     await instance.loadLanguage((await loader()).default as never);
   }
-  return instance.codeToHtml(code, { lang, themes: { light: "github-light", dark: "github-dark" }, defaultColor: false });
+  return instance.codeToHtml(code, { lang, theme: "github-light" });
 }
 
 const languages = new Set(["typescript", "javascript", "tsx", "jsx", "css", "bash", "json", "html", "plaintext"]);

@@ -1,30 +1,21 @@
 import { useEffect, useId, useState } from "react";
 
 type Status = "loading" | "ready" | "error";
-const themeName = (): "dark" | "default" => (document.documentElement.dataset.theme === "dark" ? "dark" : "default");
 
 /**
- * Draws a Mermaid diagram as SVG. Mermaid loads on demand and follows the site's light or dark theme.
+ * Draws a Mermaid diagram as SVG. Mermaid loads on demand and uses its light theme to match the site.
  * Ported from mermaidcn (https://mermaidcn.vercel.app), with strict security since the source is our own content.
  */
 export function MermaidDiagram({ chart }: { chart: string }) {
   const id = useId().replace(/:/g, "");
   const [svg, setSvg] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("loading");
-  const [theme, setTheme] = useState(themeName);
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => setTheme(themeName()));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => observer.disconnect();
-  }, []);
-
   useEffect(() => {
     let cancelled = false;
     setStatus("loading");
     import("mermaid")
       .then(async ({ default: mermaid }) => {
-        mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme, fontFamily: "Inter Variable, sans-serif", fontSize: 14 });
+        mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", fontFamily: "Schibsted Grotesk Variable, sans-serif", fontSize: 14 });
         const { svg: output } = await mermaid.render(`mermaid-${id}-${Date.now()}`, chart.trim());
         if (!cancelled) {
           setSvg(output);
@@ -37,7 +28,7 @@ export function MermaidDiagram({ chart }: { chart: string }) {
     return () => {
       cancelled = true;
     };
-  }, [chart, theme, id]);
+  }, [chart, id]);
 
   if (status === "error") return <pre className="mermaid-fallback"><code>{chart}</code></pre>;
 
