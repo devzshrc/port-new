@@ -1,8 +1,6 @@
-import { githubActivity } from "./src/lib/github";
-import { handleContact, type ContactEnv } from "./src/lib/contact";
-import { handleSubscribe, type SubscribeEnv } from "./src/lib/subscribe";
+import { githubActivity } from "./src/github-activity.js";
 
-type WorkerEnv = ContactEnv & SubscribeEnv & {
+type WorkerEnv = {
   ASSETS: { fetch(request: Request): Promise<Response> };
 };
 
@@ -12,15 +10,7 @@ export default {
     if (url.hostname === "www.devzshrc.in") {
       return Response.redirect(`https://devzshrc.in${url.pathname}${url.search}`, 301);
     }
-    if (url.pathname === "/api/subscribe") {
-      return handleSubscribe(request, env);
-    }
-    if (url.pathname === "/api/contact") {
-      return handleContact(request, env);
-    }
-    if (url.pathname === "/api/github-activity") {
-      return githubActivity(request);
-    }
+    if (url.pathname === "/api/github-activity" && request.method === "GET") return githubActivity();
     return env.ASSETS.fetch(request);
   },
 };

@@ -3,24 +3,767 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Devashish is a product engineer who designs and builds software end to end: the flows, the interface and the APIs behind them." />
-    <meta property="og:title" content="Devashish: Product Engineer" />
-    <meta property="og:description" content="Devashish is a product engineer who designs and builds software end to end: the flows, the interface and the APIs behind them." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://devzshrc.in/" />
-    <meta property="og:image" content="https://devzshrc.in/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Devashish, product engineer." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://devzshrc.in/og.png" />
-    <meta name="twitter:title" content="Devashish: Product Engineer" />
-    <meta name="twitter:description" content="Devashish is a product engineer who designs and builds software end to end: the flows, the interface and the APIs behind them." />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>Devashish: Product Engineer</title>
-    <script type="module" src="./frontend.tsx" async></script>
+    <meta name="theme-color" content="#fafafa" />
+    <title>Devashish</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #fafafa;
+        --text: #202020;
+        --muted: #666;
+        --intro: #5d5d5d;
+        --career-surface: #f1f1f1;
+        --career-panel: #fff;
+        --career-border: #e4e4e4;
+        --toggle-muted: #b8b8b8;
+        --toggle-strong: #343434;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --page: #171717;
+        --text: #f4f4f4;
+        --muted: #aaa;
+        --intro: #bdbdbd;
+        --career-surface: #222;
+        --career-panel: #292929;
+        --career-border: #444;
+        --toggle-muted: #777;
+        --toggle-strong: #eee;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+        background: var(--page);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        font-size: 0.9375rem;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        width: min(648px, calc(100% - 48px));
+        margin: 64px auto 0;
+      }
+
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .identity img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .identity-text {
+        display: grid;
+        gap: 2px;
+      }
+
+      .identity-name,
+      .identity-time {
+        margin: 0;
+        line-height: 1.333;
+      }
+
+      .identity-name {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .identity-time {
+        color: var(--muted);
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .theme-toggle {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        padding: 3px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .theme-toggle svg {
+        display: block;
+        width: 18px;
+        height: 18px;
+      }
+
+      .theme-toggle circle {
+        fill: var(--toggle-muted);
+      }
+
+      .theme-toggle path {
+        fill: var(--toggle-strong);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 3px;
+      }
+
+      .intro {
+        width: min(648px, calc(100% - 48px));
+        margin: 32px auto 0;
+        color: var(--intro);
+        font-size: 0.9375rem;
+        line-height: 1.55;
+      }
+
+      .intro p {
+        margin: 0;
+        text-wrap: pretty;
+        overflow-wrap: break-word;
+      }
+
+      .intro section:not(:first-child) {
+        margin-top: 32px;
+      }
+
+      .intro strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .intro a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: from-font;
+        text-underline-offset: 0.15em;
+      }
+
+      .intro a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .intro a:focus-visible {
+        border-radius: 2px;
+        outline: 2px solid var(--text);
+        outline-offset: 3px;
+      }
+
+      .projects {
+        width: min(648px, calc(100% - 48px));
+        margin: 64px auto;
+      }
+
+      .projects h2 {
+        margin: 0 0 24px;
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .project-card a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .project-card a:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 4px;
+      }
+
+      .project-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.9;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      .project-card h3 {
+        margin: 14px 0 6px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .project-card p {
+        margin: 0;
+        color: var(--intro);
+        line-height: 1.55;
+        text-wrap: pretty;
+      }
+
+      .career {
+        width: min(648px, calc(100% - 48px));
+        margin: 64px auto;
+        color: var(--text);
+      }
+
+      .career h2 {
+        margin: 0 0 24px;
+        font-size: 1rem;
+        line-height: 1.3;
+      }
+
+      .education {
+        width: min(648px, calc(100% - 48px));
+        margin: 64px auto;
+        color: var(--text);
+      }
+
+      .education h2 {
+        margin: 0 0 24px;
+        font-size: 1rem;
+        line-height: 1.3;
+      }
+
+      .education h3 {
+        margin: 0 0 6px;
+        font-size: 0.9375rem;
+        line-height: 1.3;
+      }
+
+      .education p {
+        margin: 0;
+        color: var(--intro);
+        line-height: 1.55;
+      }
+
+      .tech-stack {
+        width: min(648px, calc(100% - 48px));
+        margin: 64px auto;
+        color: var(--text);
+      }
+
+      .tech-stack h2 {
+        margin: 0 0 24px;
+        font-size: 1rem;
+        line-height: 1.3;
+      }
+
+      .tech-marquee {
+        overflow: hidden;
+      }
+
+      .tech-track {
+        display: flex;
+        width: max-content;
+        min-width: 200%;
+        animation: tech-scroll 28s linear infinite;
+      }
+
+      .tech-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 32px;
+        width: 50%;
+        padding-inline-end: 32px;
+      }
+
+      .tech-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .tech-item img {
+        width: 22px;
+        height: 22px;
+      }
+
+      @keyframes tech-scroll {
+        to { transform: translateX(-50%); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .tech-marquee { overflow-x: auto; }
+        .tech-track { animation: none; min-width: 0; }
+        .tech-group { width: auto; }
+        .tech-group[aria-hidden="true"] { display: none; }
+      }
+
+      .education-people {
+        margin-top: 24px;
+      }
+
+      .education-people a {
+        color: inherit;
+        text-underline-offset: 0.15em;
+      }
+
+      .education-people a:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 3px;
+      }
+
+      .career-card {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        padding: 6px;
+        border: 1px solid var(--career-border);
+        background: var(--career-surface);
+      }
+
+      .career-details {
+        padding: 20px;
+      }
+
+      .career-card h3,
+      .career-card h4 {
+        margin: 0 0 12px;
+        font-size: 0.9375rem;
+        line-height: 1.3;
+      }
+
+      .career-card p,
+      .career-card ul {
+        margin: 0;
+        color: var(--intro);
+        line-height: 1.55;
+      }
+
+      .career-role {
+        margin-top: 24px;
+      }
+
+      .career-role strong {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+
+      .career-highlights {
+        padding: 20px;
+        border: 1px solid var(--career-border);
+        background: var(--career-panel);
+      }
+
+      .career-highlights ul {
+        padding-left: 20px;
+      }
+
+      .career-highlights li + li {
+        margin-top: 8px;
+      }
+
+      @media (hover: hover) {
+        .career-card:has(.career-highlights:hover) .career-details {
+          filter: blur(3px);
+        }
+      }
+
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        width: min(648px, calc(100% - 48px));
+        margin: 64px auto 32px;
+        padding-top: 20px;
+        border-top: 1px solid var(--muted);
+        color: var(--muted);
+        font-size: 0.9375rem;
+        line-height: 1.5;
+      }
+
+      .github {
+        width: min(648px, calc(100% - 48px));
+        margin: 64px auto;
+        color: var(--text);
+      }
+
+      .github h2 {
+        margin: 0 0 24px;
+        font-size: 1rem;
+        line-height: 1.3;
+      }
+
+      .github-chart {
+        overflow-x: auto;
+        min-height: 112px;
+      }
+
+      .github-calendar {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, 10px);
+        grid-auto-columns: 10px;
+        gap: 3px;
+        width: max-content;
+        padding: 4px 0;
+      }
+
+      .github-calendar span {
+        background: #ebedf0;
+        border-radius: 2px;
+      }
+
+      .github-calendar [data-level="1"] { background: #9be9a8; }
+      .github-calendar [data-level="2"] { background: #40c463; }
+      .github-calendar [data-level="3"] { background: #30a14e; }
+      .github-calendar [data-level="4"] { background: #216e39; }
+      .github-calendar [data-empty] { visibility: hidden; }
+
+      :root[data-theme="dark"] .github-calendar span {
+        background: #30363d;
+      }
+      :root[data-theme="dark"] .github-calendar [data-level="1"] { background: #0e4429; }
+      :root[data-theme="dark"] .github-calendar [data-level="2"] { background: #006d32; }
+      :root[data-theme="dark"] .github-calendar [data-level="3"] { background: #26a641; }
+      :root[data-theme="dark"] .github-calendar [data-level="4"] { background: #39d353; }
+
+      .github-status {
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .github-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0 0 24px;
+      }
+
+      .github-stats[hidden] {
+        display: grid;
+        visibility: hidden;
+        min-height: 46px;
+      }
+
+      .github-stats div {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 2px;
+      }
+
+      .github-stats dt {
+        color: var(--muted);
+      }
+
+      .github-stats dd {
+        margin: 0;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .site-footer p {
+        margin: 0;
+      }
+
+      .site-footer a {
+        color: inherit;
+        text-underline-offset: 0.15em;
+      }
+
+      .site-footer a:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 700px) {
+        .site-header {
+          width: min(648px, calc(100% - 40px));
+          margin: 24px auto 0;
+        }
+
+        .identity-name,
+        .identity-time {
+          line-height: 1.2;
+        }
+
+        .theme-toggle {
+          width: 40px;
+          height: 40px;
+          margin: -8px;
+          padding: 11px;
+        }
+
+        .theme-toggle svg {
+          width: 18px;
+          height: 18px;
+        }
+
+        .intro {
+          width: min(648px, calc(100% - 40px));
+          margin: 32px auto 0;
+          font-size: 0.9375rem;
+          line-height: 1.5;
+        }
+
+        .intro section:not(:first-child) {
+          margin-top: 24px;
+        }
+
+        .projects {
+          width: min(648px, calc(100% - 40px));
+          margin: 48px auto;
+        }
+
+        .career {
+          width: min(648px, calc(100% - 40px));
+          margin: 48px auto;
+        }
+
+        .education {
+          width: min(648px, calc(100% - 40px));
+          margin: 48px auto;
+        }
+
+        .tech-stack {
+          width: min(648px, calc(100% - 40px));
+          margin: 48px auto;
+        }
+
+        .site-footer {
+          width: min(648px, calc(100% - 40px));
+          margin: 48px auto 24px;
+        }
+
+        .github {
+          width: min(648px, calc(100% - 40px));
+          margin: 48px auto;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .career-card {
+          grid-template-columns: 1fr;
+        }
+
+        .github-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <header class="site-header">
+      <div class="identity">
+        <img src="./profile.jpg" alt="" width="40" height="40" />
+        <div class="identity-text">
+          <p class="identity-name">Devashish</p>
+          <p class="identity-time" id="india-time">Time in India</p>
+        </div>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="9" cy="9" r="7" />
+          <path d="M9 2a7 7 0 0 1 0 14V2Z" />
+        </svg>
+      </button>
+    </header>
+    <main class="intro" aria-label="Introduction">
+      <section>
+        <p>I’m a 23-year-old <strong>software engineer</strong> from India.</p>
+      </section>
+      <section>
+        <p>I’m curious about backend systems and how everyday technology works under the hood. I learned by building and breaking projects. Today, I ship production-ready products for real users.</p>
+      </section>
+      <section>
+        <p>I’m building <a href="https://obby.in"><strong>Obby</strong></a> and managing the product end to end. Say hi at <a href="mailto:work@devzshrc.in">work@devzshrc.in</a>, or find me on <a href="https://x.com/devzshrc">X</a>, <a href="https://linkedin.com/in/devzshrc">LinkedIn</a>, and <a href="https://github.com/devzshrc">GitHub</a>.</p>
+      </section>
+    </main>
+    <section class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <a href="https://obby.in">
+            <img src="./projects/obby-1280.jpg" alt="Obby’s startup jobs page" loading="lazy" />
+            <h3>Obby</h3>
+          </a>
+          <p>Find startup jobs, reach out to founders, and track applications in one place.</p>
+        </article>
+        <article class="project-card">
+          <a href="https://docks.devzshrc.in">
+            <img src="./projects/docks-1280.jpg" alt="The Docks homepage" loading="lazy" />
+            <h3>Docks</h3>
+          </a>
+          <p>A GitHub review workspace that brings pull requests into one inbox, with AI guides and code Q&amp;A to help you review.</p>
+        </article>
+      </div>
+    </section>
+    <section class="career" aria-labelledby="career-title">
+      <h2 id="career-title">Career</h2>
+      <article class="career-card">
+        <div class="career-details">
+          <h3>Redstring</h3>
+          <p>Backend and platform engineering.</p>
+          <div class="career-role">
+            <strong>Software Engineer, Backend and Platform</strong>
+            <p>Apr 2026 – Present</p>
+          </div>
+        </div>
+        <div class="career-highlights">
+          <h4>Some highlights</h4>
+          <ul>
+            <li>Built internal CRM tools for sales, team management, work logs, and product demos.</li>
+            <li>Built AI agents using the Vercel AI SDK.</li>
+            <li>Managed AWS deployments, configured RDS and EC2, and set up Coolify for deployments and CI/CD.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+    <section class="tech-stack" aria-labelledby="tech-title">
+      <h2 id="tech-title">Tech stack</h2>
+      <div class="tech-marquee">
+        <div class="tech-track">
+          <div class="tech-group">
+            <span class="tech-item"><img src="./logos/claude.svg" alt="" />Claude Code</span>
+            <span class="tech-item"><img src="./logos/trpc.svg" alt="" />tRPC</span>
+            <span class="tech-item"><img src="./logos/nextjs.svg" alt="" />Next.js</span>
+            <span class="tech-item"><img src="./logos/postgresql.svg" alt="" />PostgreSQL</span>
+            <span class="tech-item"><img src="./logos/cloudflare.svg" alt="" />Cloudflare</span>
+            <span class="tech-item"><img src="./logos/vercel.svg" alt="" />Vercel</span>
+            <span class="tech-item"><img src="./logos/t3.ico" alt="" />T3 Code</span>
+            <span class="tech-item"><img src="./logos/grok.png" alt="" />Grok Bot</span>
+            <span class="tech-item"><img src="./logos/codex.png" alt="" />Codex</span>
+            <span class="tech-item"><img src="./logos/antigravity.jpg" alt="" />Antigravity</span>
+          </div>
+          <div class="tech-group" aria-hidden="true">
+            <span class="tech-item"><img src="./logos/claude.svg" alt="" />Claude Code</span>
+            <span class="tech-item"><img src="./logos/trpc.svg" alt="" />tRPC</span>
+            <span class="tech-item"><img src="./logos/nextjs.svg" alt="" />Next.js</span>
+            <span class="tech-item"><img src="./logos/postgresql.svg" alt="" />PostgreSQL</span>
+            <span class="tech-item"><img src="./logos/cloudflare.svg" alt="" />Cloudflare</span>
+            <span class="tech-item"><img src="./logos/vercel.svg" alt="" />Vercel</span>
+            <span class="tech-item"><img src="./logos/t3.ico" alt="" />T3 Code</span>
+            <span class="tech-item"><img src="./logos/grok.png" alt="" />Grok Bot</span>
+            <span class="tech-item"><img src="./logos/codex.png" alt="" />Codex</span>
+            <span class="tech-item"><img src="./logos/antigravity.jpg" alt="" />Antigravity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <h3>BBA University, Lucknow</h3>
+      <p>Bachelor of Technology in Computer Science</p>
+      <p>2021 – 2025</p>
+      <div class="education-people">
+        <h3>People I learn from</h3>
+        <p><a href="https://arpitbhayani.me/">Arpit Bhayani</a>, <a href="https://hiteshchoudhary.com/">Hitesh Choudhary</a>, and <a href="https://www.piyushgarg.dev/">Piyush Garg</a>.</p>
+      </div>
+    </section>
+    <section class="github" aria-labelledby="github-title">
+      <h2 id="github-title">GitHub contributions</h2>
+      <dl class="github-stats" id="github-stats" hidden></dl>
+      <div class="github-chart" id="github-chart" aria-live="polite">
+        <p class="github-status">Loading contribution activity…</p>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <p>© Devashish</p>
+      <a href="mailto:work@devzshrc.in">Get in touch</a>
+    </footer>
+    <script>
+      fetch("/api/github-activity?v=2")
+        .then((response) => {
+          if (!response.ok) throw new Error("GitHub profile unavailable");
+          return response.json();
+        })
+        .then((activity) => {
+          if (!Array.isArray(activity.days) || activity.days.length === 0) throw new Error("Contribution data unavailable");
+          const stats = document.querySelector("#github-stats");
+          for (const [label, value] of [["Contributions · last year", activity.total], ["Current streak · days", activity.current]]) {
+            const item = document.createElement("div");
+            const term = document.createElement("dt");
+            const count = document.createElement("dd");
+            term.textContent = label;
+            count.textContent = Number(value).toLocaleString();
+            item.append(term, count);
+            stats.append(item);
+          }
+          const chart = document.querySelector("#github-chart");
+          const calendar = document.createElement("div");
+          calendar.className = "github-calendar";
+          calendar.setAttribute("role", "img");
+          calendar.setAttribute("aria-label", `${activity.total.toLocaleString()} contributions in the last year. Visit the GitHub profile for details.`);
+          const firstDay = new Date(`${activity.days[0].date}T00:00:00Z`).getUTCDay();
+          for (let i = 0; i < firstDay; i++) {
+            const empty = document.createElement("span");
+            empty.dataset.empty = "";
+            calendar.append(empty);
+          }
+          for (const day of activity.days) {
+            const cell = document.createElement("span");
+            cell.dataset.level = day.level;
+            cell.title = `${day.date}: activity level ${day.level} of 4`;
+            calendar.append(cell);
+          }
+          const link = document.createElement("a");
+          link.href = "https://github.com/devzshrc";
+          link.setAttribute("aria-label", `View ${activity.total.toLocaleString()} contributions on GitHub`);
+          link.append(calendar);
+          chart.replaceChildren(link);
+          stats.hidden = false;
+        })
+        .catch(() => {
+          document.querySelector("#github-chart").textContent = "Contribution activity is unavailable right now.";
+        });
+
+      const timeElement = document.querySelector("#india-time");
+      const themeToggle = document.querySelector("#theme-toggle");
+      const timeFormatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      });
+
+      function updateIndiaTime() {
+        const parts = timeFormatter.formatToParts(new Date());
+        const hour = parts.find((part) => part.type === "hour")?.value;
+        const minute = parts.find((part) => part.type === "minute")?.value;
+        const period = parts.find((part) => part.type === "dayPeriod")?.value.toLowerCase();
+        timeElement.textContent = `${hour}:${minute}${period} in India`;
+      }
+
+      updateIndiaTime();
+      window.setInterval(updateIndiaTime, 60_000);
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.dataset.theme !== "dark";
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+      });
+    </script>
   </body>
 </html>
