@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -37,7 +37,6 @@
         color-scheme: light;
         --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        --font-devanagari: "Rozha One", Georgia, serif;
 
         --page: #faf9f6;
         --surface: #f2f0eb;
@@ -50,7 +49,6 @@
         --accent: #b84a27;
         --accent-ink: #9c3b1c;
         --accent-soft: rgba(184, 74, 39, 0.11);
-        --stamp-paper: #fff5e1;
 
         --hue-terracotta: #c84b24;
         --hue-indigo: #2452b8;
@@ -58,8 +56,6 @@
 
         --shadow-card: 0 0 0 1px rgba(24, 23, 21, 0.06), 0 1px 2px rgba(24, 23, 21, 0.04);
         --shadow-card-hover: 0 0 0 1px rgba(24, 23, 21, 0.09), 0 14px 32px -12px rgba(24, 23, 21, 0.18), 0 2px 6px rgba(24, 23, 21, 0.05);
-        --shadow-stamp: 0 2px 4px rgba(48, 22, 8, 0.24), 0 1px 1px rgba(48, 22, 8, 0.14);
-        --shadow-stamp-hover: 0 7px 14px -3px rgba(48, 22, 8, 0.28), 0 2px 4px rgba(48, 22, 8, 0.16);
 
         --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
         --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -82,7 +78,6 @@
         --accent: #e58357;
         --accent-ink: #f29d76;
         --accent-soft: rgba(229, 131, 87, 0.16);
-        --stamp-paper: #f4e6cb;
 
         --hue-terracotta: #f08056;
         --hue-indigo: #6e9cf7;
@@ -90,8 +85,6 @@
 
         --shadow-card: inset 0 1px rgba(255, 255, 255, 0.055), 0 0 0 1px rgba(255, 255, 255, 0.075);
         --shadow-card-hover: inset 0 1px rgba(255, 255, 255, 0.09), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 38px -12px rgba(0, 0, 0, 0.72);
-        --shadow-stamp: 0 3px 8px rgba(0, 0, 0, 0.55);
-        --shadow-stamp-hover: 0 10px 18px -3px rgba(0, 0, 0, 0.72);
       }
 
       * {
@@ -200,16 +193,106 @@
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
       }
 
-      .site-banner img {
+      .lucknow-scene {
+        --sky-top: #e9e7e1;
+        --sky-bottom: #f3f0e7;
+        --stone: #e4ded1;
+        --ink-line: #605950;
+        --arch: #b4ab9d;
+        --bank: #d3cec2;
+        --river: #deddd5;
+        --glint: #fffbf1;
+        --stars: 0;
+        --birds: 1;
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        object-position: center 22%;
       }
 
-      :root[data-theme="dark"] .site-banner img {
-        filter: brightness(0.88) contrast(1.04);
+      .lucknow-scene[data-phase="dawn"] {
+        --sky-top: #d4d1cc;
+        --sky-bottom: #f2e6d5;
+        --stone: #e1d6c8;
+        --arch: #b3a698;
+        --bank: #cbc5ba;
+        --river: #d5d1c9;
+        --stars: 0.2;
+      }
+
+      .lucknow-scene[data-phase="dusk"] {
+        --sky-top: #aaa7a6;
+        --sky-bottom: #e6d6c4;
+        --stone: #d4c5b6;
+        --ink-line: #514b47;
+        --arch: #a4978c;
+        --bank: #b5afa5;
+        --river: #b5b2ae;
+        --stars: 0.35;
+      }
+
+      .lucknow-scene[data-phase="night"] {
+        --sky-top: #23252a;
+        --sky-bottom: #515055;
+        --stone: #9b948a;
+        --ink-line: #383636;
+        --arch: #5b5755;
+        --bank: #686562;
+        --river: #494a4e;
+        --glint: #e0d8c9;
+        --stars: 1;
+        --birds: 0;
+      }
+
+      .lucknow-sky-top { stop-color: var(--sky-top); }
+      .lucknow-sky-bottom { stop-color: var(--sky-bottom); }
+      .lucknow-stone { fill: var(--stone); }
+      .lucknow-arch { fill: var(--arch); }
+      .lucknow-bank { fill: var(--bank); }
+      .lucknow-river { fill: var(--river); }
+      .lucknow-lines { stroke: var(--ink-line); }
+      .lucknow-light { fill: var(--glint); }
+      .lucknow-stars { opacity: var(--stars); }
+      .lucknow-birds { opacity: var(--birds); }
+
+      .lucknow-sky-top,
+      .lucknow-sky-bottom,
+      .lucknow-stone,
+      .lucknow-arch,
+      .lucknow-bank,
+      .lucknow-river,
+      .lucknow-lines,
+      .lucknow-light,
+      .lucknow-stars,
+      .lucknow-birds {
+        transition: stop-color 2s ease, fill 2s ease, stroke 2s ease, opacity 2s ease;
+      }
+
+      .lucknow-sun,
+      .lucknow-moon {
+        transform: translate(var(--sky-x, 480px), var(--sky-y, 51px));
+      }
+
+      .lucknow-sun { opacity: var(--sun-visible, 1); }
+      .lucknow-moon { opacity: var(--moon-visible, 0); }
+
+      .lucknow-clouds {
+        animation: lucknow-drift 26s ease-in-out infinite alternate;
+      }
+
+      .lucknow-ripples {
+        animation: lucknow-drift 7s ease-in-out infinite alternate;
+      }
+
+      @keyframes lucknow-drift {
+        from { transform: translateX(-5px); }
+        to { transform: translateX(7px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lucknow-scene * {
+          animation: none;
+          transition: none;
+        }
       }
 
       /* Header */
@@ -389,7 +472,7 @@
         transform: translateX(-50%) translateY(0) scale(1);
       }
 
-      /* Section Layout + Bespoke Perforated Stamps */
+      /* Section layout */
       .section-block {
         width: var(--col);
         margin: 72px auto 0;
@@ -406,7 +489,7 @@
       .section-title-group {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 12px;
         margin: 0;
         font-size: 1.0625rem;
         font-weight: 600;
@@ -422,79 +505,32 @@
         white-space: nowrap;
       }
 
-      /* Tactile Perforated Postage Stamp */
-      .stamp-wrap {
-        position: relative;
+      .section-icon {
+        --icon-color: color-mix(in srgb, var(--hue-indigo) 25%, var(--body));
+        --icon-edge: color-mix(in srgb, var(--icon-color) 60%, transparent);
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        inline-size: 38px;
+        block-size: 38px;
+        border: 1px solid color-mix(in srgb, var(--icon-color) 24%, var(--panel));
+        border-radius: 8px;
+        color: var(--icon-color);
+        background:
+          linear-gradient(var(--icon-edge), var(--icon-edge)) top 4px left 4px / 7px 1px no-repeat,
+          linear-gradient(var(--icon-edge), var(--icon-edge)) top 4px left 4px / 1px 7px no-repeat,
+          linear-gradient(var(--icon-edge), var(--icon-edge)) bottom 4px right 4px / 7px 1px no-repeat,
+          linear-gradient(var(--icon-edge), var(--icon-edge)) bottom 4px right 4px / 1px 7px no-repeat,
+          radial-gradient(circle, color-mix(in srgb, var(--icon-color) 17%, transparent) 0.75px, transparent 1px)
+            center / 6px 6px,
+          color-mix(in srgb, var(--icon-color) 7%, var(--panel));
+        transition: border-color 160ms ease;
+      }
+
+      .section-icon svg {
         display: block;
-        width: 50px;
-        flex-shrink: 0;
-        transform: rotate(-3deg);
-        filter: drop-shadow(0 2px 3px rgba(48, 22, 8, 0.25));
-        user-select: none;
-        transition: transform 260ms var(--ease-out), filter 260ms ease;
-      }
-
-      :root[data-theme="dark"] .stamp-wrap {
-        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
-      }
-
-      .stamp-paper {
-        display: block;
-        padding: 4.5px;
-        background: var(--stamp-paper);
-        --hole: 2px;
-        --pitch: 6.5px;
-        --rim: 5.5px;
-        -webkit-mask-image:
-          linear-gradient(#000 0 0),
-          radial-gradient(circle at center, transparent var(--hole), #000 calc(var(--hole) + 0.45px));
-        mask-image:
-          linear-gradient(#000 0 0),
-          radial-gradient(circle at center, transparent var(--hole), #000 calc(var(--hole) + 0.45px));
-        -webkit-mask-size: calc(100% - var(--rim) * 2) calc(100% - var(--rim) * 2), var(--pitch) var(--pitch);
-        mask-size: calc(100% - var(--rim) * 2) calc(100% - var(--rim) * 2), var(--pitch) var(--pitch);
-        -webkit-mask-position: center, center;
-        mask-position: center, center;
-        -webkit-mask-repeat: no-repeat, round;
-        mask-repeat: no-repeat, round;
-        -webkit-mask-composite: source-over;
-        mask-composite: add;
-      }
-
-      .stamp-art {
-        position: relative;
-        display: block;
-        aspect-ratio: 4 / 5;
-        overflow: hidden;
-        background: #1b1b1b;
-      }
-
-      .stamp-art::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
-        pointer-events: none;
-      }
-
-      .stamp-art img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        image-rendering: pixelated;
-      }
-
-      .stamp-num {
-        position: absolute;
-        top: 1px;
-        left: 3px;
-        font-family: var(--font-devanagari);
-        font-size: 0.78rem;
-        line-height: 1.1;
-        color: #fff5e1;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
-        pointer-events: none;
+        inline-size: 19px;
+        block-size: 19px;
       }
 
       /* Projects */
@@ -1208,24 +1244,15 @@
         transition: color 160ms ease;
       }
 
-      .seal-btn {
-        position: relative;
-        display: block;
+      .back-to-top {
         padding: 0;
-        border: 0;
-        background: transparent;
         cursor: pointer;
         justify-self: end;
       }
 
-      .seal-btn:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 5px;
-        border-radius: 4px;
-      }
-
-      .seal-btn .stamp-wrap {
-        width: 62px;
+      .back-to-top:focus-visible {
+        outline: 2px solid var(--icon-color);
+        outline-offset: 3px;
       }
 
       .colophon {
@@ -1256,15 +1283,8 @@
           text-decoration-color: var(--accent);
         }
 
-        .section-title-group:hover .stamp-wrap,
-        .seal-btn:hover .stamp-wrap {
-          transform: rotate(0deg) translateY(-2px);
-          filter: drop-shadow(0 7px 11px rgba(48, 22, 8, 0.3));
-        }
-
-        :root[data-theme="dark"] .section-title-group:hover .stamp-wrap,
-        :root[data-theme="dark"] .seal-btn:hover .stamp-wrap {
-          filter: drop-shadow(0 9px 14px rgba(0, 0, 0, 0.78));
+        .back-to-top:hover {
+          border-color: var(--icon-edge);
         }
 
         .project-grid:has(.project-card:hover) .project-card:not(:hover) {
@@ -1407,7 +1427,7 @@
           grid-template-columns: 1fr;
         }
 
-        .seal-btn {
+        .back-to-top {
           justify-self: start;
         }
       }
@@ -1443,7 +1463,7 @@
         }
 
         .odo-reel,
-        .stamp-wrap,
+        .back-to-top,
         .rail-star,
         .bullet-glyph,
         .career-highlights,
@@ -1463,7 +1483,88 @@
   </head>
   <body>
     <div class="site-banner rise" style="--rise-delay: 0ms; --rise-y: 8px; --rise-dur: 420ms">
-      <img src="./banner.jpg" alt="Richard Feynman lecturing in front of chalkboards" width="1500" height="500" fetchpriority="high" />
+      <svg class="lucknow-scene" viewBox="0 0 960 320" role="img" aria-labelledby="lucknow-banner-title">
+        <title id="lucknow-banner-title">A sketch of Rumi Darwaza and Bara Imambara beside the Gomti River in Lucknow, with a sky that follows local time.</title>
+        <defs>
+          <linearGradient id="lucknow-sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop class="lucknow-sky-top" />
+            <stop class="lucknow-sky-bottom" offset="100%" />
+          </linearGradient>
+          <pattern id="lucknow-paper" width="19" height="17" patternUnits="userSpaceOnUse">
+            <path d="M2 3h.7m10 4h.5M6 14h.6m9 1h.8" stroke="#fff8ec" opacity=".45" stroke-linecap="round" />
+            <path d="M7 6h.5m10-4h.5M2 11h.7m11 2h.6" stroke="#413740" opacity=".3" stroke-linecap="round" />
+          </pattern>
+          <path id="lucknow-arch-shape" d="M0 48V30C0 16 13 11 23 2c10 9 23 14 23 28v18Z" />
+          <path id="lucknow-window" d="M0 12V6q0-3 4-6 4 3 4 6v6Z" />
+        </defs>
+
+        <path d="M0 0H960V320H0Z" fill="url(#lucknow-sky)" />
+        <g class="lucknow-stars" fill="#f4eddf">
+          <path d="M168 40l1.6 5.4 5.4 1.6-5.4 1.6L168 54l-1.6-5.4-5.4-1.6 5.4-1.6ZM758 45l1.2 4.8L764 51l-4.8 1.2L758 57l-1.2-4.8L752 51l4.8-1.2Z" />
+          <circle cx="237" cy="65" r="1.3" /><circle cx="569" cy="57" r="1.4" />
+          <circle cx="893" cy="52" r="1.3" />
+        </g>
+        <g class="lucknow-sun">
+          <path d="M1-20C11-21 21-12 21-1 22 10 12 21 0 20-12 21-21 12-20 0-21-11-12-20 1-20Z" fill="#f6ebd6" stroke="#938375" stroke-width="1.25" />
+          <path d="M-17 12q5 8 14 9" fill="none" stroke="#938375" stroke-width=".75" opacity=".6" />
+        </g>
+        <g class="lucknow-moon">
+          <path d="M8-20A21 21 0 1 0 20 12 19 19 0 0 1 8-20Z" fill="#f0e7d8" stroke="#b8ae9f" stroke-width="1.2" />
+          <path d="M-15-2q1-6 5-9" fill="none" stroke="#faf5eb" stroke-width="1.4" stroke-linecap="round" />
+        </g>
+        <g class="lucknow-clouds lucknow-lines" fill="none" stroke-width="1.2" stroke-linecap="round" opacity=".41">
+          <path d="M66 101q11-3 21-3 7-11 19-9 8 0 15 8 11-1 23 2m-54 7 35-1M692 99q9-2 19-2 6-8 16-7 7 0 13 6 8-1 17 1" />
+        </g>
+        <path class="lucknow-birds lucknow-lines" d="M463 107q5-3 9 2 3-6 9-5m12-9q4-2 8 2 3-5 7-4" fill="none" stroke-width="1.45" stroke-linecap="round" />
+
+        <path class="lucknow-bank" d="M0 218q54-21 115-17 66-1 134 18 67-19 150-13 92-17 185 4 97-22 178-15 101-7 198 19v106H0Z" opacity=".57" />
+
+        <!-- Rumi Darwaza -->
+        <g class="lucknow-lines" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="lucknow-stone" d="M222 244v-64h42v-32q0-13 16-23l49-30 48 30q16 10 16 23v32h44v64Z" />
+          <path class="lucknow-stone" d="M310 107V82h38v25m-43-25q1-11 13-16l11-10 10 10q12 5 14 16Z" />
+          <path d="M329 55v-7m-12 44v-4m12 2v-4m12 4v-3M264 180v64m129-64v64m-170-52h38m135 0h39" fill="none" />
+          <path d="M274 242v-92q0-9 13-17l42-25 41 25q13 9 13 17v92" fill="none" opacity=".55" />
+          <path class="lucknow-arch" d="M287 244v-72q0-12 10-15 1-9 11-9 4-9 12-8l9-10 10 10q8-1 12 8 10 0 11 9 10 3 10 15v72Z" />
+          <path fill="url(#lucknow-sky)" d="M301 244v-54q0-13 9-19l19-17 19 17q9 6 9 19v54" />
+          <path class="lucknow-stone" d="M215 244v-72h15v72m-17-72q0-6 10-13 9 7 9 13Zm217 72v-72h15v72m-17-72q0-6 10-13 9 7 9 13ZM256 181v-48h14v48m-16-48q0-6 9-13 9 7 9 13Zm131 48v-48h14v48m-16-48q0-6 9-13 9 7 9 13Z" />
+          <path class="lucknow-arch" d="M237 233v-15q0-6 8-12 8 6 8 12v15Zm166 0v-15q0-6 8-12 8 6 8 12v15Z" />
+        </g>
+
+        <!-- Bara Imambara -->
+        <g class="lucknow-lines" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path class="lucknow-stone" d="M517 244v-52h52v-23h43v-13h104v13h44v23h54v52Z" />
+          <path class="lucknow-stone" d="M653 156v-19h22v19m-26-19q2-6 9-9l6-7 6 7q7 3 9 9Zm-86 53v-35h13v14m-15-14q1-6 8-11 8 5 9 11Zm192 14v-14h13v35m-15-35q1-6 9-11 7 5 8 11Z" />
+          <path d="M664 121v-5m-95 72h191m-242 14h51m191 0h53m-244 42v-60m191 60v-60" fill="none" />
+          <g class="lucknow-arch">
+            <use href="#lucknow-arch-shape" x="581" y="196" />
+            <use href="#lucknow-arch-shape" x="641" y="196" />
+            <use href="#lucknow-arch-shape" x="701" y="196" />
+            <g stroke-width="1.35">
+              <use href="#lucknow-window" x="579" y="172" /><use href="#lucknow-window" x="594" y="172" />
+              <use href="#lucknow-window" x="617" y="163" /><use href="#lucknow-window" x="633" y="163" />
+              <use href="#lucknow-window" x="649" y="163" /><use href="#lucknow-window" x="665" y="163" />
+              <use href="#lucknow-window" x="681" y="163" /><use href="#lucknow-window" x="697" y="163" />
+              <use href="#lucknow-window" x="723" y="172" /><use href="#lucknow-window" x="738" y="172" />
+              <use href="#lucknow-window" x="532" y="213" /><use href="#lucknow-window" x="550" y="213" />
+              <use href="#lucknow-window" x="775" y="213" /><use href="#lucknow-window" x="793" y="213" />
+            </g>
+          </g>
+          <path d="M512 244h307M583 248h163" fill="none" />
+          <path class="lucknow-stars" d="M604 232v-7m60 7v-8m61 8v-7" stroke="#e1c7a4" stroke-width="3" />
+        </g>
+
+        <path class="lucknow-lines" d="M277 151q1-10 13-16l34-21m48 15q10 8 9 17m-96 63-7 5m7 0-7 5m7 1-7 5m91-13 7-5m-7 11 7-5m-7 11 7-5m195-34q22-2 42-1m89 1 24-1m-129 38-6 4m6 1-6 4m38-8-6 4m6 1-6 4m67-8-6 4m6 1-6 4m49-5-6 4m6 1-6 4" fill="none" stroke-width="1.15" stroke-linecap="round" opacity=".7" />
+
+        <!-- Riverbank and Gomti -->
+        <path class="lucknow-bank lucknow-lines" d="M-3 254q15-16 35-13 9-17 27-13 13-17 30-7 19-1 27 13 20-5 34 9 15-9 36 1 23-7 49 4 29-6 61-2 53-6 116 1 39-9 68-4 34-4 65 4 41-7 90-3 61-3 112 2 31-9 55-4 16-12 29-5 6-15 21-13 14-16 28-5 23-4 37 12 24-7 44 14v72H-3Z" stroke-width="2" stroke-linejoin="round" />
+        <path class="lucknow-river lucknow-lines" d="M-3 271q84-12 166-5 52 4 131 1 83-6 174-1 76 4 144 0 123-10 201-2 69 4 150-8v67H-3Z" stroke-width="1.75" />
+        <g class="lucknow-ripples" fill="none" stroke="var(--glint)" stroke-width="1.8" stroke-linecap="round" opacity=".67">
+          <path d="M70 286q27-3 53-2m80 15q25 2 50-1m82-19q37-2 62 0m79 15q22 1 49-1m103-13 38-2m31 16q31 0 62-2m76-13 51-2" />
+        </g>
+        <path class="lucknow-lines" d="M25 251l11-3m50-9 12 2m61 7 10-1m293 7 19-1m347-4 13-2m36-10 16 2M52 304l25-1m208 9 36-2m401 0 36-2m136-23 34-4" fill="none" stroke-width="1.4" stroke-linecap="round" opacity=".55" />
+        <path d="M0 0H960V320H0Z" fill="url(#lucknow-paper)" opacity=".36" />
+      </svg>
     </div>
     <header class="site-header rise" style="--rise-delay: 45ms; --rise-y: 8px; --rise-dur: 420ms">
       <div class="identity">
@@ -1533,13 +1634,10 @@
       <section class="section-block" id="projects" aria-labelledby="projects-title">
         <div class="section-head">
           <h2 class="section-title-group" id="projects-title">
-            <span class="stamp-wrap" aria-hidden="true">
-              <span class="stamp-paper">
-                <span class="stamp-art">
-                  <img src="./stamps/projects.png" alt="" width="50" height="62" />
-                  <span class="stamp-num" lang="hi">०१</span>
-                </span>
-              </span>
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18v12H3zM3 9h18m-13 3-2 2 2 2m4 0h4" />
+              </svg>
             </span>
             <span>Projects</span>
           </h2>
@@ -1592,13 +1690,10 @@
       <section class="section-block" id="career" aria-labelledby="career-title">
         <div class="section-head">
           <h2 class="section-title-group" id="career-title">
-            <span class="stamp-wrap" aria-hidden="true">
-              <span class="stamp-paper">
-                <span class="stamp-art">
-                  <img src="./stamps/career.png" alt="" width="50" height="62" />
-                  <span class="stamp-num" lang="hi">०२</span>
-                </span>
-              </span>
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 5v14h12M9 15l4-4 3 2 4-6m-4 0h4v4" />
+              </svg>
             </span>
             <span>Career</span>
           </h2>
@@ -1661,13 +1756,10 @@
       <section class="section-block" id="stack" aria-labelledby="tech-title">
         <div class="section-head">
           <h2 class="section-title-group" id="tech-title">
-            <span class="stamp-wrap" aria-hidden="true">
-              <span class="stamp-paper">
-                <span class="stamp-art">
-                  <img src="./stamps/stack.png" alt="" width="50" height="62" />
-                  <span class="stamp-num" lang="hi">०३</span>
-                </span>
-              </span>
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+              </svg>
             </span>
             <span>Tech stack</span>
           </h2>
@@ -1708,13 +1800,10 @@
       <section class="section-block" id="education" aria-labelledby="education-title">
         <div class="section-head">
           <h2 class="section-title-group" id="education-title">
-            <span class="stamp-wrap" aria-hidden="true">
-              <span class="stamp-paper">
-                <span class="stamp-art">
-                  <img src="./stamps/education.png" alt="" width="50" height="62" />
-                  <span class="stamp-num" lang="hi">०४</span>
-                </span>
-              </span>
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 8 9-4 9 4-9 4-9-4Zm4 2v6c3 2.5 7 2.5 10 0v-6m4-2v7" />
+              </svg>
             </span>
             <span>Education</span>
           </h2>
@@ -1759,13 +1848,13 @@
       <section class="section-block" id="github" aria-labelledby="github-title">
         <div class="section-head">
           <h2 class="section-title-group" id="github-title">
-            <span class="stamp-wrap" aria-hidden="true">
-              <span class="stamp-paper">
-                <span class="stamp-art">
-                  <img src="./stamps/github.png" alt="" width="50" height="62" />
-                  <span class="stamp-num" lang="hi">०५</span>
-                </span>
-              </span>
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 9v6m2 0h3a5 5 0 0 0 5-5V9" />
+                <circle cx="7" cy="7" r="2" />
+                <circle cx="7" cy="17" r="2" />
+                <circle cx="17" cy="7" r="2" />
+              </svg>
             </span>
             <span>GitHub contributions</span>
           </h2>
@@ -1815,7 +1904,7 @@
       </section>
     </main>
 
-    <!-- Footer Directory + Bespoke DS. Monogram Seal -->
+    <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-grid">
         <div class="contact-list">
@@ -1861,14 +1950,10 @@
           </a>
         </div>
 
-        <button class="seal-btn" id="seal-top" type="button" aria-label="Back to top" title="Back to top">
-          <span class="stamp-wrap">
-            <span class="stamp-paper">
-              <span class="stamp-art">
-                <img src="./stamps/seal.png" alt="DS monogram seal" width="62" height="78" />
-              </span>
-            </span>
-          </span>
+        <button class="section-icon back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 5h12M12 20V9m-5 5 5-5 5 5" />
+          </svg>
         </button>
       </div>
 
@@ -1883,6 +1968,41 @@
 
     <script>
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const lucknowScene = document.querySelector(".lucknow-scene");
+      const lucknowClock = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      });
+
+      function updateLucknowSky() {
+        const [hour, minute] = lucknowClock.format().split(":").map(Number);
+        const time = hour + minute / 60;
+        const isDay = time >= 6 && time < 18;
+        const hoursSinceRise = isDay ? time - 6 : (time + 6) % 24;
+        const progress = hoursSinceRise / 12;
+        const height = Math.sin(Math.PI * progress);
+        const visibility = Math.min(1, height * 14);
+
+        let phase = "night";
+        if (time >= 5 && time < 7.5) phase = "dawn";
+        else if (time >= 7.5 && time < 17) phase = "day";
+        else if (time >= 17 && time < 19.5) phase = "dusk";
+
+        lucknowScene.dataset.phase = phase;
+        lucknowScene.style.setProperty("--sky-x", `${84 + 792 * progress}px`);
+        lucknowScene.style.setProperty("--sky-y", `${215 - 163 * height}px`);
+        lucknowScene.style.setProperty("--sun-visible", isDay ? visibility : 0);
+        lucknowScene.style.setProperty("--moon-visible", isDay ? 0 : visibility);
+      }
+
+      updateLucknowSky();
+      window.setInterval(updateLucknowSky, 30_000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) updateLucknowSky();
+      });
 
       // --- Subtle Synthesized Web Audio Feedback ---
       let soundEnabled = true;
@@ -2024,7 +2144,7 @@
       });
 
       // --- Back-to-top Monogram Seal ---
-      document.querySelector("#seal-top").addEventListener("click", () => {
+      document.querySelector("#back-to-top").addEventListener("click", () => {
         playTick(700, 0.03, 0.035);
         window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
       });
