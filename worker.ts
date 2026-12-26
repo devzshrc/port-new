@@ -1,4 +1,8 @@
+import { DurableObject } from "cloudflare:workers";
 import { githubActivity } from "./src/github-activity.js";
+
+// Preserve the existing production Durable Object namespace across deployments.
+export class Community extends DurableObject {}
 
 type WorkerEnv = {
   ASSETS: { fetch(request: Request): Promise<Response> };
