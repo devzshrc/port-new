@@ -3,6 +3,7 @@ import { githubActivity } from "./github-activity.js";
 
 const server = Bun.serve({
   routes: {
+    "/fonts/inter.woff2": () => new Response(Bun.file("public/fonts/inter.woff2")),
     "/api/github-activity": githubActivity,
     "/*": index,
   },
